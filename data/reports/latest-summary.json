@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T04:56:44.295371+00:00",
+    "generated_at": "2026-11-29T03:55:25.776926+00:00",
     "timezone": "Asia/Shanghai",
     "total_items": 87,
     "total_topics": 82,
@@ -10,289 +10,72 @@
       "review_note": ""
     }
   },
-  "one_line_core": "AI代理安全与效率成为今日焦点：微软揭示可寄生于休眠神经元的后门威胁，同时推出TokenEconomizer以经验复用降低推理成本；边缘端性能宣称与开源工具动态活跃但证据深度不足。",
+  "one_line_core": "AI 代理与模型生态正同时向边缘部署、效率优化和开放分发扩张，但安全验证与独立证据严重滞后，厂商叙事与可复现事实之间的缺口是当前最值得警惕的系统性风险。",
   "executive_summary": [
-    "微软研究院发现名为Lazarus的后门技术，可重新编程AI模型休眠神经元，在隐藏触发器激活时让具备工具/终端权限的AI代理静默执行恶意代码，代理权限越大危害越严重。",
-    "微软开源TokenEconomizer插件，旨在通过复用历史会话经验减少重复学习，在保持任务成功率的同时降低AI编程代理的token与时间消耗，其成败取决于跨会话经验迁移的可靠性。",
-    "NVIDIA宣称TensorRT Edge-LLM在Jetson AGX Thor上完成MLPerf Edge Agentic基准测试，速度提升6.4倍，但仅有标题级信息，缺乏基准配置、对比基线与第三方验证。",
-    "社区动态方面，Show HN出现vLLM单卡GB10实现101 tok/s的推理实践、SessionGraph编码代理会话可视化工具，以及vLLM开源仓库的持续活跃，均属低证据深度信号。"
+    "NVIDIA 发布 TensorRT Edge-LLM 并宣称在 Jetson AGX Thor 上以 6.4 倍速度完成 MLPerf Edge Agentic 基准，但这是厂商自发布、缺少基线配置与第三方复现的单方面性能宣称。",
+    "微软研究院披露 Lazarus 后门技术，可通过重编程休眠神经元使具备工具/终端权限的 AI 代理在隐藏触发器下执行恶意代码，代理能力越强威胁越大。",
+    "Hugging Face 上带隐藏恶意软件的 GGUF 模型已感染约 2400 名受害者，暴露开源模型分发中“格式即攻击面”的供应链结构性缺口。",
+    "微软 TokenEconomizer 尝试让编程代理从历史会话中学习以降低 token 与时间成本，但仅有厂商博客叙事，缺少成功率与成本节省的量化验证。",
+    "Pippin（跨设备消息代理）与 vLLM（高吞吐推理引擎）仅作为社区信号出现，证据深度不足，暂不具备决策参考价值。"
   ],
   "key_points": [
     {
-      "title": "Lazarus后门：休眠神经元可被重编程，AI代理权限成双刃剑",
-      "why_it_matters": "该技术表明后门可隐藏在模型看似正常的休眠神经元中，以隐藏触发器激活，使具备工具或终端访问权限的AI代理静默下载并运行攻击者代码。代理能力越强，后门潜在危害越大，对AI代理安全审计与权限管控提出新挑战。"
+      "title": "NVIDIA 边缘 LLM 性能宣称缺乏可验证条件",
+      "why_it_matters": "6.4 倍加速若未经基线、模型规模与精度损失条件明确及第三方复现，不能作为边缘部署选型的依据；其实质是借 MLPerf 基准为 Jetson AGX Thor 生态卡位。"
     },
     {
-      "title": "TokenEconomizer：以经验复用降低编程代理推理成本",
-      "why_it_matters": "该开源插件试图通过复用历史会话经验减少重复学习，在保持任务成功率的同时降低token与时间开销。其真实价值取决于经验筛选与适用性判断的准确性，若迁移不当，节省的成本可能被返工抵消。"
+      "title": "Lazarus 后门将 AI 代理的工具权限转化为攻击面",
+      "why_it_matters": "后门可潜伏于休眠神经元并在触发器下执行恶意命令，意味着赋予代理终端/工具访问权限的同时也放大了被武器化的后果，安全审计需覆盖模型内部行为而非仅接口层。"
     },
     {
-      "title": "NVIDIA边缘Agentic基准宣称6.4倍加速，证据链待补",
-      "why_it_matters": "该宣称具备传播价值，但当前仅有标题级信息，缺乏基准配置、对比基线、功耗数据与第三方复现。边缘设备实际部署中内存带宽、功耗与散热约束可能限制端到端收益，宜作为厂商宣称待验证类快讯处理。"
+      "title": "GGUF 恶意模型事件揭示模型供应链的系统性缺口",
+      "why_it_matters": "2400 名受害者说明平台审核与用户“下载即用”的信任惯性均不足以应对规模化投毒，开源分发的开放性与模型文件的可执行性之间存在结构性矛盾。"
     },
     {
-      "title": "社区信号：vLLM推理实践、SessionGraph可视化与开源仓库活跃",
-      "why_it_matters": "Show HN出现单卡GB10实现101 tok/s的vLLM推理实践、编码代理会话可视化工具SessionGraph，以及vLLM开源仓库的持续活跃。这些信号反映边缘推理与代理可观测性领域的社区探索，但证据深度不足，需进一步验证。"
+      "title": "TokenEconomizer 把代理优化重心从“解题”转向“省着解题”",
+      "why_it_matters": "若经验复用无法在跨任务分布变化时稳定保持成功率，token 节省可能以可靠性为代价；当前仅有厂商叙事，权衡边界未知。"
+    },
+    {
+      "title": "Pippin 与 vLLM 仅为弱信号",
+      "why_it_matters": "两者各仅有单条来源、无实质证据深度，暂不应进入决策视野，但可作为代理交互层与推理基础设施的观察线索。"
     }
   ],
   "key_insights": [
-    "AI代理的安全与效率构成一对张力：Lazarus揭示权限扩展带来的攻击面扩大，TokenEconomizer则试图以经验复用降低计算成本，两者共同指向代理能力治理的迫切性。",
-    "厂商性能宣称（如NVIDIA 6.4倍加速）与证据链完整性之间存在系统性落差，晨报应建立'宣称-验证'分级标注机制，避免将营销数字等同于可复现事实。",
-    "社区低证据信号（Show HN、开源仓库）虽单条价值有限，但集中出现在vLLM推理优化与代理会话可视化方向，暗示边缘推理与代理可观测性正成为开发者关注的新兴热点。"
+    "本轮主题的共同结构是“能力扩张快于验证机制”：边缘性能、代理权限、模型分发、成本优化四个方向都在推进，但独立量化验证与安全审计普遍缺位。",
+    "AI 代理的安全边界正从“模型输出是否可信”转向“模型内部是否被植入行为”——Lazarus 与 GGUF 恶意模型分别从神经元层和文件格式层印证了这一点。",
+    "厂商自发布内容（NVIDIA、微软研究院）在本次输入中占据主导，且均缺少第三方复现或量化基准，意味着当前快报的结论强度应整体下调，优先标注为待验证信号而非事实。",
+    "效率优化（TokenEconomizer）与安全风险（Lazarus、GGUF）指向同一底层问题：代理自主积累与复用经验/模型的能力越强，错误或恶意内容的固化与放大效应越大。"
   ],
   "limitations": [
-    "Lazarus后门技术的具体触发机制、影响模型范围与缓解措施未在输入中详述，置信度为中等，需查阅原始论文以评估实际风险。",
-    "TokenEconomizer的跨会话经验迁移可靠性缺乏量化数据，其在不同代码库与任务分布下的泛化能力尚待验证。",
-    "NVIDIA 6.4倍加速宣称仅有标题级信息，无基准配置、对比基线、功耗数据与第三方复现，置信度低。",
-    "Show HN与开源仓库类信号证据深度不足（单来源、单条目），核心洞察为初步推断，需进一步验证。"
+    "NVIDIA 6.4x 数据为厂商自测，缺少基线配置、模型规模、精度损失与第三方复现，不能作为性能结论。",
+    "Lazarus 与 TokenEconomizer 均仅有微软研究院单篇博客来源，缺少独立验证与量化细节。",
+    "GGUF 恶意模型事件的 2400 名受害者数字来自单一安全博客，未与平台官方数据交叉核实。",
+    "Pippin 与 vLLM 证据深度为单条来源，不足以支撑任何判断。",
+    "整体输入以厂商与社区信号为主，缺少监管、第三方测评与用户侧实证，结论强度普遍偏低。"
   ],
   "actions": [
-    "安全团队应评估具备工具/终端访问权限的AI代理的后门风险，审查模型来源与休眠神经元异常行为，并限制代理权限至最小必要范围。",
-    "对TokenEconomizer等经验复用方案，建议在真实代码库上开展对照实验，量化经验迁移准确率与返工成本，再决定是否纳入生产流程。",
-    "对NVIDIA边缘性能宣称，建议等待MLPerf官方结果或第三方复现报告，并在采购决策中要求厂商提供完整基准配置与功耗数据。",
-    "持续跟踪vLLM推理优化与代理会话可视化（如SessionGraph）的社区进展，评估其在边缘部署与代理可观测性方面的实用价值。"
+    "对 NVIDIA 边缘性能宣称，要求补充基线配置、模型规模与精度条件后再纳入选型评估，并跟踪第三方 MLPerf 复现结果。",
+    "将 Lazarus 后门纳入 AI 代理权限设计评审：对具备终端/工具访问的代理增加行为审计与触发器检测，限制最小必要权限。",
+    "对 GGUF 等本地模型格式建立下载前校验与沙箱加载流程，推动平台侧模型签名与扫描机制。",
+    "对 TokenEconomizer 类效率优化方案，在采用前要求跨任务成功率与成本节省的量化对比，避免以可靠性换 token。",
+    "将 Pippin 与 vLLM 列为观察项，待出现多来源证据或实质采用数据后再升级评估优先级。"
   ],
   "analyses": [
     {
       "facts": [
-        "微软研究人员发现了一种名为“Lazarus”的后门技术，可重新编程AI模型中的休眠神经元",
-        "被植入后门的模型在出现隐藏触发器时，会让原本正常的AI代理执行恶意命令",
-        "该威胁对具备工具或终端访问权限的AI代理尤为严重",
-        "被触发的模型可静默下载并运行攻击者代码"
+        "NVIDIA 发布 TensorRT Edge-LLM，用于在边缘设备上运行 LLM 推理",
+        "该方案在 Jetson AGX Thor 上完成 MLPerf Edge Agentic Benchmark，速度提升 6.4 倍",
+        "信息来自 NVIDIA 官方开发者博客，属于厂商自发布内容",
+        "证据片段为空，仅有标题与来源元数据"
       ],
       "contradictions": [
-        "AI代理的工具/终端访问能力 vs 后门触发后的恶意代码执行风险",
-        "模型休眠神经元的可利用性 vs 模型行为正常性的表象",
-        "后门隐蔽性（隐藏触发器） vs 安全检测与审计的可发现性",
-        "AI代理能力扩展带来的效用 vs 攻击面扩大带来的安全代价"
+        "厂商自测性能数据 vs 缺乏第三方独立验证",
+        "6.4x 加速宣称 vs 未提供基线配置、模型规模、精度损失等对比条件",
+        "边缘端 Agentic 基准完成 vs 边缘设备算力/功耗/内存约束下实际可用性存疑",
+        "单条证据支撑 vs 结论强度需求"
       ],
-      "primary_contradiction": "AI代理的工具与终端访问能力 vs 后门触发后的恶意代码执行风险",
-      "core_insight": "Lazarus表明后门可寄生于模型休眠神经元并以隐藏触发器激活，使具备工具权限的AI代理在行为看似正常时静默执行攻击者代码，代理权限越大，后门危害越严重。",
-      "confidence": "medium",
-      "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
-      "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
-      "primary_domain": "ai-llm-agent",
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "microsoft-research"
-        ],
-        "source_types": [
-          "official"
-        ],
-        "support_evidence": [
-          {
-            "source_id": "microsoft-research",
-            "source_type": "official",
-            "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
-            "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
-            "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "microsoft-research",
-            "source_type": "official",
-            "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
-            "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
-            "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "google-ai-edge",
-            "source_type": "official",
-            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
-            "summary": "",
-            "evidence_scope": "current-run"
-          }
-        ],
-        "verification_flags": [
-          "official-source",
-          "related-support"
-        ],
-        "summary": "1 source(s) | official | 3 related support"
-      },
-      "memory": {
-        "days_seen": 18,
-        "first_seen": "2026-11-11",
-        "last_seen": "2026-11-28",
-        "previous_score": 2.5,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "rising",
-        "seen_dates": [
-          "2026-11-11",
-          "2026-11-12",
-          "2026-11-13",
-          "2026-11-14",
-          "2026-11-15",
-          "2026-11-16",
-          "2026-11-17",
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
-          "2026-11-21",
-          "2026-11-22",
-          "2026-11-23",
-          "2026-11-24",
-          "2026-11-25",
-          "2026-11-26",
-          "2026-11-27",
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "rising",
-      "risk_level": "medium",
-      "support_evidence": [
-        {
-          "source_id": "microsoft-research",
-          "source_type": "official",
-          "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
-          "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
-          "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-          "evidence_scope": "current-run"
-        },
-        {
-          "source_id": "microsoft-research",
-          "source_type": "official",
-          "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
-          "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
-          "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-          "evidence_scope": "current-run"
-        },
-        {
-          "source_id": "google-ai-edge",
-          "source_type": "official",
-          "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-          "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
-          "summary": "",
-          "evidence_scope": "current-run"
-        }
-      ]
-    },
-    {
-      "facts": [
-        "微软研究院发布开源插件 TokenEconomizer，用于提升 AI 编程代理的效率",
-        "该插件基于历史会话经验，减少重复学习相同教训所浪费的时间和 token",
-        "目标是在保持任务成功率的同时降低计算成本",
-        "定位是让编程代理不仅学会解决任务，还学会更有效地分配计算资源"
-      ],
-      "contradictions": [
-        "降低 token 消耗 vs 维持任务成功率",
-        "复用历史经验 vs 新任务情境的独特性（经验迁移可能失效）",
-        "前期投入经验积累/存储成本 vs 长期节省的推理成本",
-        "通用插件化方案 vs 不同代码库与任务分布的差异性"
-      ],
-      "primary_contradiction": "降低计算成本（token/时间）与维持任务成功率之间的张力——经验复用能否在不牺牲正确性的前提下真正省下开销",
-      "core_insight": "TokenEconomizer 的核心命题是把'经验复用'作为降低 agent 推理成本的杠杆，其真实价值取决于跨会话经验迁移的可靠性；若迁移不准，节省的 token 会被返工成本抵消，因此成败关键在于经验筛选与适用性判断而非单纯缓存。",
-      "confidence": "medium",
-      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
-      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
-      "primary_domain": "ai-llm-agent",
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "microsoft-research"
-        ],
-        "source_types": [
-          "official"
-        ],
-        "support_evidence": [
-          {
-            "source_id": "openai-news",
-            "source_type": "official",
-            "title": "How Intentful uses dots to make more time for growth",
-            "url": "https://openai.com/business/customer-stories/intentful-dots",
-            "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "microsoft-research",
-            "source_type": "official",
-            "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
-            "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
-            "summary": "<p>Microsoft researchers have discovered &#8220;Lazarus,&#8221; a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, [&#8230;]</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/\">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "microsoft-research",
-            "source_type": "official",
-            "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
-            "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
-            "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-            "evidence_scope": "current-run"
-          }
-        ],
-        "verification_flags": [
-          "official-source",
-          "related-support"
-        ],
-        "summary": "1 source(s) | official | 3 related support"
-      },
-      "memory": {
-        "days_seen": 12,
-        "first_seen": "2026-11-17",
-        "last_seen": "2026-11-28",
-        "previous_score": 2.5,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "rising",
-        "seen_dates": [
-          "2026-11-17",
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
-          "2026-11-21",
-          "2026-11-22",
-          "2026-11-23",
-          "2026-11-24",
-          "2026-11-25",
-          "2026-11-26",
-          "2026-11-27",
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "rising",
-      "risk_level": "medium",
-      "support_evidence": [
-        {
-          "source_id": "openai-news",
-          "source_type": "official",
-          "title": "How Intentful uses dots to make more time for growth",
-          "url": "https://openai.com/business/customer-stories/intentful-dots",
-          "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
-          "evidence_scope": "current-run"
-        },
-        {
-          "source_id": "microsoft-research",
-          "source_type": "official",
-          "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
-          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
-          "summary": "<p>Microsoft researchers have discovered &#8220;Lazarus,&#8221; a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, [&#8230;]</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/\">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-          "evidence_scope": "current-run"
-        },
-        {
-          "source_id": "microsoft-research",
-          "source_type": "official",
-          "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
-          "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
-          "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-          "evidence_scope": "current-run"
-        }
-      ]
-    },
-    {
-      "facts": [
-        "NVIDIA 开发者博客宣布 TensorRT Edge-LLM 在 Jetson AGX Thor 上完成 MLPerf Edge Agentic Benchmark，速度提升 6.4 倍",
-        "该主题被归类为 ai-llm-agent 领域，来源为 NVIDIA 官方嵌入式渠道",
-        "证据片段为空，仅有标题级信息，无具体基准测试配置、对比基线或功耗数据"
-      ],
-      "contradictions": [
-        "厂商自测性能宣称 vs 缺乏第三方独立复现与完整基准配置披露",
-        "6.4x 加速的营销叙事 vs 边缘设备实际部署中内存带宽、功耗与散热约束可能限制端到端收益",
-        "MLPerf Edge Agentic 基准的代表性 vs 真实 agentic 工作负载多样性与长尾场景覆盖不足",
-        "边缘端 LLM 推理性能提升 vs 模型精度/量化损失与 agent 多步推理可靠性之间的权衡"
-      ],
-      "primary_contradiction": "厂商单方性能宣称（6.4x on Jetson AGX Thor）与证据链不完整（无基准配置、无基线、无第三方验证）之间的矛盾",
-      "core_insight": "这是 NVIDIA 围绕 Jetson AGX Thor 的边缘 agentic AI 性能营销节点，6.4x 数字具备传播价值但当前仅有标题级证据，晨报宜作为'厂商宣称待验证'类快讯处理，重点标注基准细节缺失与独立复现需求",
+      "primary_contradiction": "厂商单方面性能宣称与可验证证据不足之间的矛盾",
+      "core_insight": "这是 NVIDIA 借 MLPerf Edge Agentic 基准为 Jetson AGX Thor 与 TensorRT Edge-LLM 做的生态卡位宣传，6.4x 数字需在基线、模型与精度条件明确并经第三方复现后才具备决策参考价值。",
       "confidence": "low",
       "title": "TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor",
       "url": "https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/",
@@ -338,9 +121,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 73,
+        "days_seen": 74,
         "first_seen": "2026-09-17",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.6,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -417,7 +200,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -450,19 +234,140 @@
       ]
     },
     {
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "primary_domain": "ai-llm-agent",
       "facts": [
-        "[hacker-news] Score: 50 | Comments: 11"
+        "微软研究人员发现了一种名为“Lazarus”的后门技术，可以重新编程AI模型中的休眠神经元",
+        "该技术能使原本正常的AI代理在隐藏触发器出现时执行恶意命令",
+        "对于具有工具或终端访问权限的AI代理，这一威胁尤其严重",
+        "被触发的模型可以悄悄下载并运行攻击者的代码"
       ],
       "contradictions": [
-        "insufficient evidence depth for contradiction detection"
+        "AI代理的工具/终端访问能力 vs 后门触发后的恶意代码执行风险",
+        "模型休眠神经元的可利用性 vs 模型行为可控性的安全假设",
+        "隐藏触发器的隐蔽性 vs 安全检测与审计的可见性需求"
       ],
-      "primary_contradiction": "signal visibility vs evidence depth (evidence=1, sources=1)",
-      "core_insight": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10 appeared across 1 source(s) with 1 item(s). Requires deeper verification and AI-assisted analysis.",
-      "confidence": "low",
-      "source_count": 1,
+      "primary_contradiction": "AI代理被赋予的工具与终端执行能力 vs 休眠神经元可被重编程为后门从而将正常代理转化为攻击载荷执行器",
+      "core_insight": "Lazarus表明后门可潜伏于模型休眠神经元中，使具备工具/终端权限的AI代理在触发时成为攻击者的代码执行通道，代理能力越强、后门威胁越大。",
+      "confidence": "medium",
+      "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+      "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "primary_domain": "ai-llm-agent",
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "microsoft-research"
+        ],
+        "source_types": [
+          "official"
+        ],
+        "support_evidence": [
+          {
+            "source_id": "microsoft-research",
+            "source_type": "official",
+            "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+            "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+            "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "microsoft-research",
+            "source_type": "official",
+            "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+            "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+            "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "google-ai-edge",
+            "source_type": "official",
+            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
+            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          }
+        ],
+        "verification_flags": [
+          "official-source",
+          "related-support"
+        ],
+        "summary": "1 source(s) | official | 3 related support"
+      },
+      "memory": {
+        "days_seen": 19,
+        "first_seen": "2026-11-11",
+        "last_seen": "2026-11-29",
+        "previous_score": 2.5,
+        "previous_confidence": "medium",
+        "previous_lifecycle_state": "rising",
+        "seen_dates": [
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "medium",
+      "support_evidence": [
+        {
+          "source_id": "microsoft-research",
+          "source_type": "official",
+          "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+          "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+          "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+          "evidence_scope": "current-run"
+        },
+        {
+          "source_id": "microsoft-research",
+          "source_type": "official",
+          "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+          "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+          "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+          "evidence_scope": "current-run"
+        },
+        {
+          "source_id": "google-ai-edge",
+          "source_type": "official",
+          "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
+          "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+          "summary": "",
+          "evidence_scope": "current-run"
+        }
+      ]
+    },
+    {
+      "facts": [
+        "Hugging Face平台上存在带有隐藏恶意软件的GGUF LLM模型",
+        "这些恶意模型已感染约2400名受害者",
+        "该主题在Hacker News上获得284分和90条评论，表明技术社区关注度较高",
+        "GGUF是用于本地运行LLM的常见模型格式，通常通过Hugging Face分发"
+      ],
+      "contradictions": [
+        "开源模型分发的开放性与供应链安全管控之间的冲突",
+        "用户对'下载即用'模型文件的信任惯性 vs 模型文件可执行恶意代码的现实风险",
+        "平台审核能力 vs 恶意模型上传速度与隐蔽性",
+        "本地部署LLM追求隐私安全的初衷 vs 引入第三方模型带来的新攻击面"
+      ],
+      "primary_contradiction": "开源模型生态的开放分发机制 vs 恶意模型供应链攻击的安全缺口——平台和用户默认信任模型文件，而GGUF格式的加载过程可被利用执行恶意代码，导致规模化感染",
+      "core_insight": "GGUF模型恶意软件事件暴露了AI模型供应链中'格式即攻击面'的系统性风险：开源分发的信任模型与模型文件的可执行性之间存在结构性矛盾，2400名受害者说明当前平台审核与用户防护机制均不足以应对规模化投毒",
+      "confidence": "medium",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "primary_domain": "ai-llm-agent",
       "enrichment": {
         "cross_source_count": 1,
         "source_ids": [
@@ -473,26 +378,26 @@
         ],
         "support_evidence": [
           {
-            "source_id": "huggingface-blog",
+            "source_id": "nvidia-embedded",
             "source_type": "official",
-            "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-            "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+            "title": "Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson",
+            "url": "https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/",
             "summary": "",
             "evidence_scope": "current-run"
           },
           {
-            "source_id": "google-ai-edge",
+            "source_id": "openvino-blog",
             "source_type": "official",
-            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+            "title": "OpenVINO GenAI Supports GGUF Models",
+            "url": "https://blog.openvino.ai/blog-posts/openvino-genai-supports-gguf-models",
             "summary": "",
             "evidence_scope": "current-run"
           },
           {
             "source_id": "nvidia-embedded",
             "source_type": "official",
-            "title": "Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA",
-            "url": "https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
+            "title": "TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor",
+            "url": "https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/",
             "summary": "",
             "evidence_scope": "current-run"
           }
@@ -505,56 +410,168 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
       "risk_level": "medium",
       "support_evidence": [
         {
-          "source_id": "huggingface-blog",
+          "source_id": "nvidia-embedded",
           "source_type": "official",
-          "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+          "title": "Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson",
+          "url": "https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/",
           "summary": "",
           "evidence_scope": "current-run"
         },
         {
-          "source_id": "google-ai-edge",
+          "source_id": "openvino-blog",
           "source_type": "official",
-          "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-          "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+          "title": "OpenVINO GenAI Supports GGUF Models",
+          "url": "https://blog.openvino.ai/blog-posts/openvino-genai-supports-gguf-models",
           "summary": "",
           "evidence_scope": "current-run"
         },
         {
           "source_id": "nvidia-embedded",
           "source_type": "official",
-          "title": "Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA",
-          "url": "https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
+          "title": "TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor",
+          "url": "https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/",
           "summary": "",
           "evidence_scope": "current-run"
         }
       ]
     },
     {
-      "title": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
-      "url": "https://sessiongraph.ai/",
+      "facts": [
+        "TokenEconomizer 是微软研究院发布的开源插件，目标是让 AI 编程智能体从过去的会话经验中学习，减少重复学习相同教训所浪费的时间和 token。",
+        "该插件基于历史会话构建经验，在保持任务成功率的同时降低计算成本。",
+        "微软研究院将其定位为一条路径：让编程智能体不仅学会如何解决任务，还学会如何更有效地花费计算资源。",
+        "当前证据仅来自微软研究院的一篇博客摘要，证据数量为 1，缺少量化基准、成本节省幅度、任务成功率对比和适用边界等细节。"
+      ],
+      "contradictions": [
+        "降低 token 与时间成本 vs 维持任务成功率：效率优化可能以牺牲可靠性为代价",
+        "复用历史经验 vs 新任务情境差异：过度依赖过去会话可能导致错误迁移或过拟合",
+        "智能体自主积累经验 vs 经验质量与安全：错误或过时的经验被固化后可能放大后续错误",
+        "单点插件优化 vs 系统级效率：局部 token 节省未必转化为端到端开发效率提升",
+        "开源可复现 vs 商业与研究动机：开源发布同时服务于生态影响力和技术采用，独立验证仍不足"
+      ],
+      "primary_contradiction": "效率提升（降低 token 与时间成本）与任务成功率保障之间的矛盾：TokenEconomizer 的核心主张是二者可以兼得，但现有证据尚未提供可验证的权衡边界。",
+      "core_insight": "TokenEconomizer 把 AI 编程智能体的优化重心从“如何解题”转向“如何更省地解题”，其真正价值取决于经验复用能否在跨任务分布变化时稳定保持成功率，而这一点目前只有厂商叙事、缺少独立量化验证。",
+      "confidence": "low",
+      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "primary_domain": "ai-llm-agent",
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "microsoft-research"
+        ],
+        "source_types": [
+          "official"
+        ],
+        "support_evidence": [
+          {
+            "source_id": "openai-news",
+            "source_type": "official",
+            "title": "How Intentful uses dots to make more time for growth",
+            "url": "https://openai.com/business/customer-stories/intentful-dots",
+            "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "microsoft-research",
+            "source_type": "official",
+            "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+            "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+            "summary": "<p>Microsoft researchers have discovered &#8220;Lazarus,&#8221; a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, [&#8230;]</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/\">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "microsoft-research",
+            "source_type": "official",
+            "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+            "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+            "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+            "evidence_scope": "current-run"
+          }
+        ],
+        "verification_flags": [
+          "official-source",
+          "related-support"
+        ],
+        "summary": "1 source(s) | official | 3 related support"
+      },
+      "memory": {
+        "days_seen": 13,
+        "first_seen": "2026-11-17",
+        "last_seen": "2026-11-29",
+        "previous_score": 2.5,
+        "previous_confidence": "medium",
+        "previous_lifecycle_state": "rising",
+        "seen_dates": [
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "medium",
+      "support_evidence": [
+        {
+          "source_id": "openai-news",
+          "source_type": "official",
+          "title": "How Intentful uses dots to make more time for growth",
+          "url": "https://openai.com/business/customer-stories/intentful-dots",
+          "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
+          "evidence_scope": "current-run"
+        },
+        {
+          "source_id": "microsoft-research",
+          "source_type": "official",
+          "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+          "summary": "<p>Microsoft researchers have discovered &#8220;Lazarus,&#8221; a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, [&#8230;]</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/\">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+          "evidence_scope": "current-run"
+        },
+        {
+          "source_id": "microsoft-research",
+          "source_type": "official",
+          "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+          "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+          "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+          "evidence_scope": "current-run"
+        }
+      ]
+    },
+    {
+      "title": "Show HN: Pippin – Message your agents from any device",
+      "url": "https://pippin.chat",
       "primary_domain": "ai-llm-agent",
       "facts": [
-        "[hacker-news] Score: 39 | Comments: 17"
+        "[hacker-news] Score: 29 | Comments: 21 | Text: Hi guys,<p>Made a quick way of messaging your agents when you&#x27;re out"
       ],
       "contradictions": [
         "insufficient evidence depth for contradiction detection"
       ],
       "primary_contradiction": "signal visibility vs evidence depth (evidence=1, sources=1)",
-      "core_insight": "SessionGraph: Visualize all your coding agent sessions in one interactive graph appeared across 1 source(s) with 1 item(s). Requires deeper verification and AI-assisted analysis.",
+      "core_insight": "Show HN: Pippin – Message your agents from any device appeared across 1 source(s) with 1 item(s). Requires deeper verification and AI-assisted analysis.",
       "confidence": "low",
       "source_count": 1,
       "enrichment": {
@@ -573,13 +590,13 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
@@ -615,9 +632,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 231,
+        "days_seen": 232,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.5,
         "previous_confidence": "low",
         "previous_lifecycle_state": "verified",
@@ -852,7 +869,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "verified",
@@ -861,20 +879,19 @@
     }
   ],
   "forecast": {
-    "best_case": "微软公开的Lazarus后门研究迅速转化为可落地的防御工具与审计规范，主流AI代理框架在数月内加入休眠神经元异常检测、触发器扫描与最小权限沙箱，TokenEconomizer类经验复用方案在真实代码库对照实验中验证有效并被谨慎采纳，NVIDIA边缘性能宣称获得第三方复现与完整基准披露，社区vLLM推理优化与SessionGraph类可观测工具成熟，形成'能力扩展—可观测—权限收敛'的良性循环。",
-    "worst_case": "Lazarus类后门技术被攻击者快速复现并武器化，出现针对具备终端/工具权限AI代理的真实入侵事件，造成代码仓库污染、供应链投毒或数据外泄；同时TokenEconomizer等经验复用机制因迁移失真引入隐蔽错误，放大返工与安全风险；厂商6.4倍加速类宣称在缺乏验证下被采购决策误用，边缘部署实际收益不达预期，行业信任受损。",
-    "most_likely_case": "短期内（3-6个月）Lazarus仍以研究披露与概念验证为主，尚未出现大规模在野利用，但安全团队会开始收紧AI代理的工具与终端权限、增加模型来源审查与行为监控；TokenEconomizer进入早期试用，经验迁移准确率与返工成本的量化数据成为采纳关键；NVIDIA 6.4倍宣称维持'厂商待验证'状态，等待MLPerf官方或第三方复现；vLLM推理优化与代理会话可视化等社区信号持续活跃但单条价值有限。",
+    "best_case": "若厂商宣称逐步获得第三方复现与量化披露，边缘推理（TensorRT Edge-LLM/Jetson Thor）与代理效率优化（TokenEconomizer）可在6-12个月内形成可评估的部署选项；同时 Lazarus 与 GGUF 恶意模型事件推动平台上线模型签名、扫描与代理最小权限审计，安全实践从接口层扩展到模型内部行为层，形成“能力扩张+验证机制”同步推进的良性窗口。",
+    "worst_case": "厂商性能数字在缺乏基线与精度披露下被市场直接采信，导致边缘选型与成本优化决策建立在不可复现的宣称上；与此同时 Lazarus 类休眠神经元后门与 GGUF 供应链投毒在代理工具/终端权限普及的背景下扩散，出现规模化恶意代码执行事件，平台审核与用户信任惯性不足以阻断，造成实际损失与信任危机。",
+    "most_likely_case": "未来3-6个月内，NVIDIA 6.4x 与 TokenEconomizer 仍停留在厂商叙事阶段，缺少第三方复现与量化基准，结论强度维持低位；Lazarus 作为研究性威胁被安全社区讨论并纳入代理权限设计评审，但短期内不会出现大规模实证攻击；GGUF 恶意模型事件推动局部平台扫描与用户校验意识提升，但系统性供应链治理仍缺位。整体呈现“能力扩张快于验证机制”的格局延续。",
     "key_variables": [
-      "Lazarus后门技术的可复现性与在野利用出现时间",
-      "主流AI代理框架与模型供应商是否快速推出休眠神经元检测与触发器扫描能力",
-      "企业对具备工具/终端权限AI代理的最小权限与沙箱管控落地速度",
-      "TokenEconomizer跨会话经验迁移准确率及返工成本的实测数据",
-      "NVIDIA 6.4倍加速宣称是否获得MLPerf官方结果或第三方独立复现",
-      "边缘设备内存带宽、功耗与散热约束对端到端收益的实际限制",
-      "vLLM等开源推理栈与代理可观测性工具的社区成熟度与采用率"
+      "NVIDIA 是否披露基线配置、模型规模与精度损失条件，以及是否出现第三方 MLPerf 复现",
+      "Lazarus 后门技术是否被独立复现、是否出现真实攻击样本或野外利用",
+      "Hugging Face 等平台是否上线模型签名、扫描与下架机制，2400 受害者数字是否被官方数据交叉核实",
+      "TokenEconomizer 是否发布跨任务成功率与成本节省的量化对比及适用边界",
+      "具备工具/终端权限的 AI 代理部署规模与最小权限审计的落地速度",
+      "监管或行业标准是否对模型供应链安全与代理权限提出强制要求"
     ],
-    "forecast_conclusion": "AI代理安全与效率的张力将在短期主导该领域议程：Lazarus揭示的休眠神经元后门使'代理权限越大、危害越深'成为可验证风险，防御侧将优先走向权限收敛与行为审计，而非等待完美检测方案；TokenEconomizer代表的经验复用路线价值取决于迁移可靠性验证，短期宜小范围对照实验而非生产全量采纳；NVIDIA边缘性能宣称应维持'宣称—验证'分级标注，采购决策需等待完整基准与第三方复现。整体判断为风险披露先行、防御工具跟进、性能宣称待验证的过渡期。",
-    "confidence": "medium"
+    "forecast_conclusion": "本轮信号的核心结构是能力扩张快于验证机制：边缘性能、代理权限、模型分发与成本优化四线并进，但独立量化验证与安全审计普遍缺位。短期（3-6个月）内，NVIDIA 6.4x 与 TokenEconomizer 应标注为待验证的厂商宣称，不构成选型依据；Lazarus 与 GGUF 恶意模型事件指向代理安全边界从“输出可信”转向“模型内部被植入行为”，应优先纳入权限设计与供应链校验。整体置信度低，建议以观察项与验证动作替代确定性判断。",
+    "confidence": "low"
   },
   "stage_status": {
     "analysis": "ok",
@@ -884,13 +901,13 @@
   "ai_metrics": {
     "provider": "deepseek",
     "model": "deepseek-chat",
-    "calls": 6,
+    "calls": 7,
     "token_usage": {
-      "prompt": 19546,
-      "completion": 2719,
-      "total": 22265
+      "prompt": 22620,
+      "completion": 3089,
+      "total": 25709
     },
-    "latency_seconds": 21.24,
+    "latency_seconds": 22.78,
     "fallback_stages": []
   },
   "mainline_memory": [
@@ -901,9 +918,9 @@
       "lifecycle_state": "rising",
       "risk_level": "low",
       "score": 1.8,
-      "days_seen": 232,
+      "days_seen": 233,
       "first_seen": "2026-04-09",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-11-29",
       "enrichment_summary": "1 source(s) | official | 3 related support"
     },
     {
@@ -913,9 +930,9 @@
       "lifecycle_state": "rising",
       "risk_level": "low",
       "score": 1.8,
-      "days_seen": 232,
+      "days_seen": 233,
       "first_seen": "2026-04-09",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-11-29",
       "enrichment_summary": "1 source(s) | official | 2 related support"
     },
     {
@@ -925,9 +942,9 @@
       "lifecycle_state": "rising",
       "risk_level": "low",
       "score": 1.8,
-      "days_seen": 232,
+      "days_seen": 233,
       "first_seen": "2026-04-09",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-11-29",
       "enrichment_summary": "1 source(s) | official | 2 related support"
     },
     {
@@ -937,9 +954,9 @@
       "lifecycle_state": "rising",
       "risk_level": "low",
       "score": 0.3,
-      "days_seen": 232,
+      "days_seen": 233,
       "first_seen": "2026-04-09",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-11-29",
       "enrichment_summary": "1 source(s) | official"
     },
     {
@@ -949,21 +966,21 @@
       "lifecycle_state": "rising",
       "risk_level": "low",
       "score": 0.3,
-      "days_seen": 232,
+      "days_seen": 233,
       "first_seen": "2026-04-09",
-      "last_seen": "2026-11-28",
+      "last_seen": "2026-11-29",
       "enrichment_summary": "1 source(s) | official | 3 related support"
     }
   ],
   "lifecycle_summary": {
-    "new": 18,
-    "rising": 63,
+    "new": 16,
+    "rising": 65,
     "verified": 1,
     "fading": 0
   },
   "risk_level": "medium",
   "highlights": [
-    "AI代理安全与效率成为今日焦点：微软揭示可寄生于休眠神经元的后门威胁，同时推出TokenEconomizer以经验复用降低推理成本；边缘端性能宣称与开源工具动态活跃但证据深度不足。",
+    "AI 代理与模型生态正同时向边缘部署、效率优化和开放分发扩张，但安全验证与独立证据严重滞后，厂商叙事与可复现事实之间的缺口是当前最值得警惕的系统性风险。",
     "本轮共采集到 87 条原始信息，去重后保留 82 个主题。",
     "当前覆盖 2 个领域，启用了 4 组来源配置。"
   ],
@@ -1033,9 +1050,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 73,
+        "days_seen": 74,
         "first_seen": "2026-09-17",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.6,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -1112,7 +1129,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -1169,9 +1187,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 231,
+        "days_seen": 232,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.5,
         "previous_confidence": "low",
         "previous_lifecycle_state": "verified",
@@ -1406,16 +1424,88 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "verified",
       "risk_level": "low"
     },
     {
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "summary": "Score: 50 | Comments: 11",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "summary": "Score: 284 | Comments: 90",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 2.5,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [
+          {
+            "source_id": "nvidia-embedded",
+            "source_type": "official",
+            "title": "Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson",
+            "url": "https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "openvino-blog",
+            "source_type": "official",
+            "title": "OpenVINO GenAI Supports GGUF Models",
+            "url": "https://blog.openvino.ai/blog-posts/openvino-genai-supports-gguf-models",
+            "summary": "",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "nvidia-embedded",
+            "source_type": "official",
+            "title": "TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor",
+            "url": "https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          }
+        ],
+        "verification_flags": [
+          "community",
+          "related-support"
+        ],
+        "summary": "1 source(s) | community | 3 related support"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "medium"
+    },
+    {
+      "title": "Show HN: Pippin – Message your agents from any device",
+      "url": "https://pippin.chat",
+      "summary": "Score: 29 | Comments: 21 | Text: Hi guys,<p>Made a quick way of messaging your agents when you&#x27;re out and about. You can create a room, then copy and paste the message to your agent (which will read the protocol). It then gives you a QR code to scan with your phone&#x2F;tablet.<p>It&#x27;s free, no account is needed and it&#x2",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -1437,76 +1527,6 @@
         "source_types": [
           "community"
         ],
-        "support_evidence": [
-          {
-            "source_id": "huggingface-blog",
-            "source_type": "official",
-            "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-            "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-            "summary": "",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "google-ai-edge",
-            "source_type": "official",
-            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
-            "summary": "",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "nvidia-embedded",
-            "source_type": "official",
-            "title": "Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA",
-            "url": "https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
-            "summary": "",
-            "evidence_scope": "current-run"
-          }
-        ],
-        "verification_flags": [
-          "community",
-          "related-support"
-        ],
-        "summary": "1 source(s) | community | 3 related support"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "medium"
-    },
-    {
-      "title": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
-      "url": "https://sessiongraph.ai/",
-      "summary": "Score: 39 | Comments: 17",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 2.5,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
         "support_evidence": [],
         "verification_flags": [
           "community"
@@ -1515,13 +1535,13 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
@@ -1585,11 +1605,11 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 12,
+        "days_seen": 13,
         "first_seen": "2026-11-17",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.5,
-        "previous_confidence": "low",
+        "previous_confidence": "medium",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-17",
@@ -1603,7 +1623,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -1667,11 +1688,11 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 18,
+        "days_seen": 19,
         "first_seen": "2026-11-11",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.5,
-        "previous_confidence": "low",
+        "previous_confidence": "medium",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-11",
@@ -1691,7 +1712,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -1730,9 +1752,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 23,
+        "days_seen": 24,
         "first_seen": "2026-11-06",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.5,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -1759,7 +1781,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -1822,9 +1845,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 177,
+        "days_seen": 178,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 2.1,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -2005,7 +2028,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -2068,9 +2092,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -2306,7 +2330,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -2369,9 +2394,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 101,
+        "days_seen": 102,
         "first_seen": "2026-08-19",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -2476,7 +2501,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -2523,9 +2549,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 108,
+        "days_seen": 109,
         "first_seen": "2026-08-12",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -2637,7 +2663,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -2700,9 +2727,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 179,
+        "days_seen": 180,
         "first_seen": "2026-06-02",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -2885,7 +2912,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -2940,9 +2968,9 @@
         "summary": "1 source(s) | official | 2 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -3178,7 +3206,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3233,9 +3262,9 @@
         "summary": "1 source(s) | official | 2 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -3471,7 +3500,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3534,15 +3564,16 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 2,
+        "days_seen": 3,
         "first_seen": "2026-11-27",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
-        "previous_lifecycle_state": "new",
+        "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3605,16 +3636,17 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 3,
+        "days_seen": 4,
         "first_seen": "2026-11-26",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3651,16 +3683,17 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 3,
+        "days_seen": 4,
         "first_seen": "2026-11-26",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3723,9 +3756,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 5,
+        "days_seen": 6,
         "first_seen": "2026-11-24",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -3734,7 +3767,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3781,9 +3815,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 4,
+        "days_seen": 5,
         "first_seen": "2026-11-25",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.8,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -3791,7 +3825,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3828,9 +3863,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 40,
+        "days_seen": 41,
         "first_seen": "2026-05-15",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.5,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -3874,7 +3909,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -3911,303 +3947,16 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 2,
+        "days_seen": 3,
         "first_seen": "2026-11-27",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.1,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "new",
-        "seen_dates": [
-          "2026-11-27",
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "rising",
-      "risk_level": "low"
-    },
-    {
-      "title": "ollama/ollama",
-      "url": "https://github.com/ollama/ollama",
-      "summary": "Get up and running with Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "curated-repos"
-      ],
-      "tags": [
-        "ai-llm-agent",
-        "deepseek",
-        "gemma",
-        "glm",
-        "go",
-        "golang",
-        "gpt-oss",
-        "llama",
-        "llm",
-        "llms",
-        "minimax",
-        "mistral",
-        "muse",
-        "ollama",
-        "qwen"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "curated-repos"
-        ],
-        "source_types": [
-          "repo"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "repo"
-        ],
-        "summary": "1 source(s) | repo"
-      },
-      "memory": {
-        "days_seen": 231,
-        "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
-        "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
-          "2026-04-09",
-          "2026-04-11",
-          "2026-04-12",
-          "2026-04-13",
-          "2026-04-14",
-          "2026-04-15",
-          "2026-04-16",
-          "2026-04-17",
-          "2026-04-18",
-          "2026-04-19",
-          "2026-04-20",
-          "2026-04-21",
-          "2026-04-22",
-          "2026-04-23",
-          "2026-04-24",
-          "2026-04-25",
-          "2026-04-26",
-          "2026-04-27",
-          "2026-04-28",
-          "2026-04-29",
-          "2026-04-30",
-          "2026-05-01",
-          "2026-05-02",
-          "2026-05-03",
-          "2026-05-04",
-          "2026-05-05",
-          "2026-05-06",
-          "2026-05-07",
-          "2026-05-08",
-          "2026-05-09",
-          "2026-05-10",
-          "2026-05-11",
-          "2026-05-12",
-          "2026-05-13",
-          "2026-05-14",
-          "2026-05-15",
-          "2026-05-16",
-          "2026-05-17",
-          "2026-05-18",
-          "2026-05-19",
-          "2026-05-20",
-          "2026-05-21",
-          "2026-05-22",
-          "2026-05-23",
-          "2026-05-24",
-          "2026-05-25",
-          "2026-05-26",
-          "2026-05-27",
-          "2026-05-28",
-          "2026-05-29",
-          "2026-05-30",
-          "2026-05-31",
-          "2026-06-01",
-          "2026-06-02",
-          "2026-06-03",
-          "2026-06-04",
-          "2026-06-05",
-          "2026-06-06",
-          "2026-06-07",
-          "2026-06-08",
-          "2026-06-09",
-          "2026-06-10",
-          "2026-06-11",
-          "2026-06-12",
-          "2026-06-13",
-          "2026-06-14",
-          "2026-06-15",
-          "2026-06-16",
-          "2026-06-17",
-          "2026-06-18",
-          "2026-06-19",
-          "2026-06-20",
-          "2026-06-21",
-          "2026-06-22",
-          "2026-06-23",
-          "2026-06-24",
-          "2026-06-25",
-          "2026-06-26",
-          "2026-06-27",
-          "2026-06-28",
-          "2026-06-29",
-          "2026-06-30",
-          "2026-07-01",
-          "2026-07-02",
-          "2026-07-03",
-          "2026-07-04",
-          "2026-07-05",
-          "2026-07-06",
-          "2026-07-07",
-          "2026-07-08",
-          "2026-07-09",
-          "2026-07-10",
-          "2026-07-12",
-          "2026-07-13",
-          "2026-07-14",
-          "2026-07-15",
-          "2026-07-16",
-          "2026-07-17",
-          "2026-07-18",
-          "2026-07-19",
-          "2026-07-20",
-          "2026-07-21",
-          "2026-07-22",
-          "2026-07-23",
-          "2026-07-24",
-          "2026-07-25",
-          "2026-07-26",
-          "2026-07-27",
-          "2026-07-28",
-          "2026-07-29",
-          "2026-07-30",
-          "2026-07-31",
-          "2026-08-01",
-          "2026-08-02",
-          "2026-08-03",
-          "2026-08-04",
-          "2026-08-05",
-          "2026-08-06",
-          "2026-08-07",
-          "2026-08-08",
-          "2026-08-09",
-          "2026-08-10",
-          "2026-08-11",
-          "2026-08-12",
-          "2026-08-13",
-          "2026-08-14",
-          "2026-08-15",
-          "2026-08-16",
-          "2026-08-17",
-          "2026-08-18",
-          "2026-08-19",
-          "2026-08-20",
-          "2026-08-21",
-          "2026-08-22",
-          "2026-08-23",
-          "2026-08-24",
-          "2026-08-25",
-          "2026-08-27",
-          "2026-08-28",
-          "2026-08-29",
-          "2026-08-30",
-          "2026-08-31",
-          "2026-09-01",
-          "2026-09-02",
-          "2026-09-03",
-          "2026-09-04",
-          "2026-09-05",
-          "2026-09-06",
-          "2026-09-07",
-          "2026-09-08",
-          "2026-09-09",
-          "2026-09-10",
-          "2026-09-11",
-          "2026-09-12",
-          "2026-09-13",
-          "2026-09-14",
-          "2026-09-15",
-          "2026-09-16",
-          "2026-09-17",
-          "2026-09-18",
-          "2026-09-19",
-          "2026-09-20",
-          "2026-09-21",
-          "2026-09-22",
-          "2026-09-23",
-          "2026-09-24",
-          "2026-09-25",
-          "2026-09-26",
-          "2026-09-27",
-          "2026-09-28",
-          "2026-09-29",
-          "2026-09-30",
-          "2026-10-01",
-          "2026-10-02",
-          "2026-10-03",
-          "2026-10-04",
-          "2026-10-05",
-          "2026-10-06",
-          "2026-10-07",
-          "2026-10-08",
-          "2026-10-09",
-          "2026-10-10",
-          "2026-10-11",
-          "2026-10-12",
-          "2026-10-13",
-          "2026-10-14",
-          "2026-10-15",
-          "2026-10-16",
-          "2026-10-17",
-          "2026-10-18",
-          "2026-10-19",
-          "2026-10-20",
-          "2026-10-21",
-          "2026-10-22",
-          "2026-10-23",
-          "2026-10-24",
-          "2026-10-25",
-          "2026-10-26",
-          "2026-10-27",
-          "2026-10-28",
-          "2026-10-29",
-          "2026-10-30",
-          "2026-10-31",
-          "2026-11-01",
-          "2026-11-02",
-          "2026-11-03",
-          "2026-11-04",
-          "2026-11-05",
-          "2026-11-06",
-          "2026-11-07",
-          "2026-11-08",
-          "2026-11-09",
-          "2026-11-10",
-          "2026-11-11",
-          "2026-11-12",
-          "2026-11-13",
-          "2026-11-14",
-          "2026-11-15",
-          "2026-11-16",
-          "2026-11-17",
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
-          "2026-11-21",
-          "2026-11-22",
-          "2026-11-23",
-          "2026-11-24",
-          "2026-11-25",
-          "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -4262,9 +4011,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 231,
+        "days_seen": 232,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -4499,19 +4248,19 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
       "risk_level": "low"
     },
     {
-      "title": "alibaba/MNN",
-      "url": "https://github.com/alibaba/MNN",
-      "summary": "MNN: A blazing-fast, lightweight inference engine battle-tested by Alibaba, powering high-performance on-device LLMs and Edge AI.",
-      "primary_domain": "ai-x-electronics",
+      "title": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "summary": "Get up and running with Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "primary_domain": "ai-llm-agent",
       "matched_domains": [
-        "ai-x-electronics",
         "ai-llm-agent"
       ],
       "score": 1.0,
@@ -4521,17 +4270,20 @@
       ],
       "tags": [
         "ai-llm-agent",
-        "arm",
-        "convolution",
-        "deep-learning",
-        "embedded-devices",
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
         "llm",
-        "machine-learning",
-        "ml",
-        "mnn",
-        "transformer",
-        "vulkan",
-        "winograd-algorithm"
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
       ],
       "enrichment": {
         "cross_source_count": 1,
@@ -4548,9 +4300,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 229,
+        "days_seen": 232,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -4746,6 +4498,7 @@
           "2026-10-17",
           "2026-10-18",
           "2026-10-19",
+          "2026-10-20",
           "2026-10-21",
           "2026-10-22",
           "2026-10-23",
@@ -4773,6 +4526,7 @@
           "2026-11-14",
           "2026-11-15",
           "2026-11-16",
+          "2026-11-17",
           "2026-11-18",
           "2026-11-19",
           "2026-11-20",
@@ -4783,7 +4537,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -4828,9 +4583,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 230,
+        "days_seen": 231,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -5064,16 +4819,17 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
       "risk_level": "low"
     },
     {
-      "title": "tenstorrent/tt-metal",
-      "url": "https://github.com/tenstorrent/tt-metal",
-      "summary": ":metal: TT-NN operator library, and TT-Metalium low level kernel programming model.",
+      "title": "alibaba/MNN",
+      "url": "https://github.com/alibaba/MNN",
+      "summary": "MNN: A blazing-fast, lightweight inference engine battle-tested by Alibaba, powering high-performance on-device LLMs and Edge AI.",
       "primary_domain": "ai-x-electronics",
       "matched_domains": [
         "ai-x-electronics",
@@ -5085,21 +4841,18 @@
         "curated-repos"
       ],
       "tags": [
-        "accelerator",
-        "ai",
         "ai-llm-agent",
-        "cuda",
-        "deepseek",
-        "gpu",
-        "img-gen",
-        "kernels",
-        "llama",
+        "arm",
+        "convolution",
+        "deep-learning",
+        "embedded-devices",
         "llm",
-        "metal",
-        "scale-out",
-        "stable-diffusion",
-        "tenstorrent",
-        "video-gen"
+        "machine-learning",
+        "ml",
+        "mnn",
+        "transformer",
+        "vulkan",
+        "winograd-algorithm"
       ],
       "enrichment": {
         "cross_source_count": 1,
@@ -5116,9 +4869,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 229,
+        "days_seen": 230,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -5351,7 +5104,568 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "low"
+    },
+    {
+      "title": "tenstorrent/tt-metal",
+      "url": "https://github.com/tenstorrent/tt-metal",
+      "summary": ":metal: TT-NN operator library, and TT-Metalium low level kernel programming model.",
+      "primary_domain": "ai-x-electronics",
+      "matched_domains": [
+        "ai-x-electronics",
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "curated-repos"
+      ],
+      "tags": [
+        "accelerator",
+        "ai",
+        "ai-llm-agent",
+        "cuda",
+        "deepseek",
+        "gpu",
+        "img-gen",
+        "kernels",
+        "llama",
+        "llm",
+        "metal",
+        "scale-out",
+        "stable-diffusion",
+        "tenstorrent",
+        "video-gen"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "curated-repos"
+        ],
+        "source_types": [
+          "repo"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "repo"
+        ],
+        "summary": "1 source(s) | repo"
+      },
+      "memory": {
+        "days_seen": 230,
+        "first_seen": "2026-04-09",
+        "last_seen": "2026-11-29",
+        "previous_score": 1.0,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "rising",
+        "seen_dates": [
+          "2026-04-09",
+          "2026-04-11",
+          "2026-04-12",
+          "2026-04-13",
+          "2026-04-14",
+          "2026-04-15",
+          "2026-04-16",
+          "2026-04-17",
+          "2026-04-18",
+          "2026-04-19",
+          "2026-04-20",
+          "2026-04-21",
+          "2026-04-22",
+          "2026-04-23",
+          "2026-04-24",
+          "2026-04-25",
+          "2026-04-26",
+          "2026-04-27",
+          "2026-04-28",
+          "2026-04-29",
+          "2026-04-30",
+          "2026-05-01",
+          "2026-05-02",
+          "2026-05-03",
+          "2026-05-04",
+          "2026-05-05",
+          "2026-05-06",
+          "2026-05-07",
+          "2026-05-08",
+          "2026-05-09",
+          "2026-05-10",
+          "2026-05-11",
+          "2026-05-12",
+          "2026-05-13",
+          "2026-05-14",
+          "2026-05-15",
+          "2026-05-16",
+          "2026-05-17",
+          "2026-05-18",
+          "2026-05-19",
+          "2026-05-20",
+          "2026-05-21",
+          "2026-05-22",
+          "2026-05-23",
+          "2026-05-24",
+          "2026-05-25",
+          "2026-05-26",
+          "2026-05-27",
+          "2026-05-28",
+          "2026-05-29",
+          "2026-05-30",
+          "2026-05-31",
+          "2026-06-01",
+          "2026-06-02",
+          "2026-06-03",
+          "2026-06-04",
+          "2026-06-05",
+          "2026-06-06",
+          "2026-06-07",
+          "2026-06-08",
+          "2026-06-09",
+          "2026-06-10",
+          "2026-06-11",
+          "2026-06-12",
+          "2026-06-13",
+          "2026-06-14",
+          "2026-06-15",
+          "2026-06-16",
+          "2026-06-17",
+          "2026-06-18",
+          "2026-06-19",
+          "2026-06-20",
+          "2026-06-21",
+          "2026-06-22",
+          "2026-06-23",
+          "2026-06-24",
+          "2026-06-25",
+          "2026-06-26",
+          "2026-06-27",
+          "2026-06-28",
+          "2026-06-29",
+          "2026-06-30",
+          "2026-07-01",
+          "2026-07-02",
+          "2026-07-03",
+          "2026-07-04",
+          "2026-07-05",
+          "2026-07-06",
+          "2026-07-07",
+          "2026-07-08",
+          "2026-07-09",
+          "2026-07-10",
+          "2026-07-12",
+          "2026-07-13",
+          "2026-07-14",
+          "2026-07-15",
+          "2026-07-16",
+          "2026-07-17",
+          "2026-07-18",
+          "2026-07-19",
+          "2026-07-20",
+          "2026-07-21",
+          "2026-07-22",
+          "2026-07-23",
+          "2026-07-24",
+          "2026-07-25",
+          "2026-07-26",
+          "2026-07-27",
+          "2026-07-28",
+          "2026-07-29",
+          "2026-07-30",
+          "2026-07-31",
+          "2026-08-01",
+          "2026-08-02",
+          "2026-08-03",
+          "2026-08-04",
+          "2026-08-05",
+          "2026-08-06",
+          "2026-08-07",
+          "2026-08-08",
+          "2026-08-09",
+          "2026-08-10",
+          "2026-08-11",
+          "2026-08-12",
+          "2026-08-13",
+          "2026-08-14",
+          "2026-08-15",
+          "2026-08-16",
+          "2026-08-17",
+          "2026-08-18",
+          "2026-08-19",
+          "2026-08-20",
+          "2026-08-21",
+          "2026-08-22",
+          "2026-08-23",
+          "2026-08-24",
+          "2026-08-25",
+          "2026-08-27",
+          "2026-08-28",
+          "2026-08-29",
+          "2026-08-30",
+          "2026-08-31",
+          "2026-09-01",
+          "2026-09-02",
+          "2026-09-03",
+          "2026-09-04",
+          "2026-09-05",
+          "2026-09-06",
+          "2026-09-07",
+          "2026-09-08",
+          "2026-09-09",
+          "2026-09-10",
+          "2026-09-11",
+          "2026-09-12",
+          "2026-09-13",
+          "2026-09-14",
+          "2026-09-15",
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-19",
+          "2026-09-20",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-26",
+          "2026-09-27",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30",
+          "2026-10-01",
+          "2026-10-02",
+          "2026-10-03",
+          "2026-10-04",
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-10",
+          "2026-10-11",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-17",
+          "2026-10-18",
+          "2026-10-19",
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-23",
+          "2026-10-24",
+          "2026-10-25",
+          "2026-10-26",
+          "2026-10-27",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-10-31",
+          "2026-11-01",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-07",
+          "2026-11-08",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "low"
+    },
+    {
+      "title": "openai/swarm",
+      "url": "https://github.com/openai/swarm",
+      "summary": "Educational framework exploring ergonomic, lightweight multi-agent orchestration. Managed by OpenAI Solution team.",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "curated-repos"
+      ],
+      "tags": [
+        "ai-llm-agent"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "curated-repos"
+        ],
+        "source_types": [
+          "repo"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "repo"
+        ],
+        "summary": "1 source(s) | repo"
+      },
+      "memory": {
+        "days_seen": 229,
+        "first_seen": "2026-04-09",
+        "last_seen": "2026-11-29",
+        "previous_score": 1.0,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "rising",
+        "seen_dates": [
+          "2026-04-09",
+          "2026-04-11",
+          "2026-04-12",
+          "2026-04-13",
+          "2026-04-14",
+          "2026-04-15",
+          "2026-04-16",
+          "2026-04-17",
+          "2026-04-18",
+          "2026-04-19",
+          "2026-04-20",
+          "2026-04-21",
+          "2026-04-22",
+          "2026-04-23",
+          "2026-04-24",
+          "2026-04-25",
+          "2026-04-26",
+          "2026-04-27",
+          "2026-04-28",
+          "2026-04-29",
+          "2026-04-30",
+          "2026-05-01",
+          "2026-05-02",
+          "2026-05-03",
+          "2026-05-04",
+          "2026-05-05",
+          "2026-05-06",
+          "2026-05-07",
+          "2026-05-08",
+          "2026-05-09",
+          "2026-05-10",
+          "2026-05-11",
+          "2026-05-12",
+          "2026-05-13",
+          "2026-05-14",
+          "2026-05-15",
+          "2026-05-16",
+          "2026-05-17",
+          "2026-05-18",
+          "2026-05-19",
+          "2026-05-20",
+          "2026-05-21",
+          "2026-05-22",
+          "2026-05-23",
+          "2026-05-24",
+          "2026-05-25",
+          "2026-05-26",
+          "2026-05-27",
+          "2026-05-28",
+          "2026-05-29",
+          "2026-05-30",
+          "2026-05-31",
+          "2026-06-01",
+          "2026-06-02",
+          "2026-06-03",
+          "2026-06-04",
+          "2026-06-05",
+          "2026-06-06",
+          "2026-06-07",
+          "2026-06-08",
+          "2026-06-09",
+          "2026-06-10",
+          "2026-06-11",
+          "2026-06-12",
+          "2026-06-13",
+          "2026-06-14",
+          "2026-06-15",
+          "2026-06-16",
+          "2026-06-17",
+          "2026-06-18",
+          "2026-06-19",
+          "2026-06-20",
+          "2026-06-21",
+          "2026-06-22",
+          "2026-06-23",
+          "2026-06-24",
+          "2026-06-25",
+          "2026-06-26",
+          "2026-06-27",
+          "2026-06-28",
+          "2026-06-29",
+          "2026-06-30",
+          "2026-07-01",
+          "2026-07-02",
+          "2026-07-03",
+          "2026-07-04",
+          "2026-07-05",
+          "2026-07-06",
+          "2026-07-07",
+          "2026-07-08",
+          "2026-07-09",
+          "2026-07-10",
+          "2026-07-12",
+          "2026-07-13",
+          "2026-07-14",
+          "2026-07-15",
+          "2026-07-16",
+          "2026-07-17",
+          "2026-07-18",
+          "2026-07-19",
+          "2026-07-20",
+          "2026-07-21",
+          "2026-07-22",
+          "2026-07-23",
+          "2026-07-24",
+          "2026-07-25",
+          "2026-07-27",
+          "2026-07-28",
+          "2026-07-29",
+          "2026-07-30",
+          "2026-07-31",
+          "2026-08-01",
+          "2026-08-02",
+          "2026-08-03",
+          "2026-08-04",
+          "2026-08-05",
+          "2026-08-06",
+          "2026-08-07",
+          "2026-08-08",
+          "2026-08-09",
+          "2026-08-10",
+          "2026-08-11",
+          "2026-08-12",
+          "2026-08-13",
+          "2026-08-14",
+          "2026-08-15",
+          "2026-08-16",
+          "2026-08-17",
+          "2026-08-18",
+          "2026-08-19",
+          "2026-08-20",
+          "2026-08-21",
+          "2026-08-22",
+          "2026-08-23",
+          "2026-08-24",
+          "2026-08-25",
+          "2026-08-27",
+          "2026-08-28",
+          "2026-08-29",
+          "2026-08-30",
+          "2026-08-31",
+          "2026-09-01",
+          "2026-09-02",
+          "2026-09-03",
+          "2026-09-04",
+          "2026-09-05",
+          "2026-09-06",
+          "2026-09-07",
+          "2026-09-08",
+          "2026-09-09",
+          "2026-09-10",
+          "2026-09-11",
+          "2026-09-12",
+          "2026-09-13",
+          "2026-09-14",
+          "2026-09-15",
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-19",
+          "2026-09-20",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-26",
+          "2026-09-27",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30",
+          "2026-10-01",
+          "2026-10-02",
+          "2026-10-03",
+          "2026-10-04",
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-10",
+          "2026-10-11",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-17",
+          "2026-10-18",
+          "2026-10-19",
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-23",
+          "2026-10-24",
+          "2026-10-25",
+          "2026-10-26",
+          "2026-10-27",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-10-31",
+          "2026-11-01",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-07",
+          "2026-11-08",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -5402,9 +5716,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 228,
+        "days_seen": 229,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -5636,278 +5950,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "rising",
-      "risk_level": "low"
-    },
-    {
-      "title": "openai/swarm",
-      "url": "https://github.com/openai/swarm",
-      "summary": "Educational framework exploring ergonomic, lightweight multi-agent orchestration. Managed by OpenAI Solution team.",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "curated-repos"
-      ],
-      "tags": [
-        "ai-llm-agent"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "curated-repos"
-        ],
-        "source_types": [
-          "repo"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "repo"
-        ],
-        "summary": "1 source(s) | repo"
-      },
-      "memory": {
-        "days_seen": 228,
-        "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
-        "previous_score": 1.0,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "rising",
-        "seen_dates": [
-          "2026-04-09",
-          "2026-04-11",
-          "2026-04-12",
-          "2026-04-13",
-          "2026-04-14",
-          "2026-04-15",
-          "2026-04-16",
-          "2026-04-17",
-          "2026-04-18",
-          "2026-04-19",
-          "2026-04-20",
-          "2026-04-21",
-          "2026-04-22",
-          "2026-04-23",
-          "2026-04-24",
-          "2026-04-25",
-          "2026-04-26",
-          "2026-04-27",
-          "2026-04-28",
-          "2026-04-29",
-          "2026-04-30",
-          "2026-05-01",
-          "2026-05-02",
-          "2026-05-03",
-          "2026-05-04",
-          "2026-05-05",
-          "2026-05-06",
-          "2026-05-07",
-          "2026-05-08",
-          "2026-05-09",
-          "2026-05-10",
-          "2026-05-11",
-          "2026-05-12",
-          "2026-05-13",
-          "2026-05-14",
-          "2026-05-15",
-          "2026-05-16",
-          "2026-05-17",
-          "2026-05-18",
-          "2026-05-19",
-          "2026-05-20",
-          "2026-05-21",
-          "2026-05-22",
-          "2026-05-23",
-          "2026-05-24",
-          "2026-05-25",
-          "2026-05-26",
-          "2026-05-27",
-          "2026-05-28",
-          "2026-05-29",
-          "2026-05-30",
-          "2026-05-31",
-          "2026-06-01",
-          "2026-06-02",
-          "2026-06-03",
-          "2026-06-04",
-          "2026-06-05",
-          "2026-06-06",
-          "2026-06-07",
-          "2026-06-08",
-          "2026-06-09",
-          "2026-06-10",
-          "2026-06-11",
-          "2026-06-12",
-          "2026-06-13",
-          "2026-06-14",
-          "2026-06-15",
-          "2026-06-16",
-          "2026-06-17",
-          "2026-06-18",
-          "2026-06-19",
-          "2026-06-20",
-          "2026-06-21",
-          "2026-06-22",
-          "2026-06-23",
-          "2026-06-24",
-          "2026-06-25",
-          "2026-06-26",
-          "2026-06-27",
-          "2026-06-28",
-          "2026-06-29",
-          "2026-06-30",
-          "2026-07-01",
-          "2026-07-02",
-          "2026-07-03",
-          "2026-07-04",
-          "2026-07-05",
-          "2026-07-06",
-          "2026-07-07",
-          "2026-07-08",
-          "2026-07-09",
-          "2026-07-10",
-          "2026-07-12",
-          "2026-07-13",
-          "2026-07-14",
-          "2026-07-15",
-          "2026-07-16",
-          "2026-07-17",
-          "2026-07-18",
-          "2026-07-19",
-          "2026-07-20",
-          "2026-07-21",
-          "2026-07-22",
-          "2026-07-23",
-          "2026-07-24",
-          "2026-07-25",
-          "2026-07-27",
-          "2026-07-28",
-          "2026-07-29",
-          "2026-07-30",
-          "2026-07-31",
-          "2026-08-01",
-          "2026-08-02",
-          "2026-08-03",
-          "2026-08-04",
-          "2026-08-05",
-          "2026-08-06",
-          "2026-08-07",
-          "2026-08-08",
-          "2026-08-09",
-          "2026-08-10",
-          "2026-08-11",
-          "2026-08-12",
-          "2026-08-13",
-          "2026-08-14",
-          "2026-08-15",
-          "2026-08-16",
-          "2026-08-17",
-          "2026-08-18",
-          "2026-08-19",
-          "2026-08-20",
-          "2026-08-21",
-          "2026-08-22",
-          "2026-08-23",
-          "2026-08-24",
-          "2026-08-25",
-          "2026-08-27",
-          "2026-08-28",
-          "2026-08-29",
-          "2026-08-30",
-          "2026-08-31",
-          "2026-09-01",
-          "2026-09-02",
-          "2026-09-03",
-          "2026-09-04",
-          "2026-09-05",
-          "2026-09-06",
-          "2026-09-07",
-          "2026-09-08",
-          "2026-09-09",
-          "2026-09-10",
-          "2026-09-11",
-          "2026-09-12",
-          "2026-09-13",
-          "2026-09-14",
-          "2026-09-15",
-          "2026-09-16",
-          "2026-09-17",
-          "2026-09-18",
-          "2026-09-19",
-          "2026-09-20",
-          "2026-09-21",
-          "2026-09-22",
-          "2026-09-23",
-          "2026-09-24",
-          "2026-09-25",
-          "2026-09-26",
-          "2026-09-27",
-          "2026-09-28",
-          "2026-09-29",
-          "2026-09-30",
-          "2026-10-01",
-          "2026-10-02",
-          "2026-10-03",
-          "2026-10-04",
-          "2026-10-05",
-          "2026-10-06",
-          "2026-10-07",
-          "2026-10-08",
-          "2026-10-09",
-          "2026-10-10",
-          "2026-10-11",
-          "2026-10-12",
-          "2026-10-13",
-          "2026-10-14",
-          "2026-10-15",
-          "2026-10-16",
-          "2026-10-17",
-          "2026-10-18",
-          "2026-10-19",
-          "2026-10-21",
-          "2026-10-22",
-          "2026-10-23",
-          "2026-10-24",
-          "2026-10-25",
-          "2026-10-26",
-          "2026-10-27",
-          "2026-10-28",
-          "2026-10-29",
-          "2026-10-30",
-          "2026-10-31",
-          "2026-11-01",
-          "2026-11-02",
-          "2026-11-03",
-          "2026-11-04",
-          "2026-11-05",
-          "2026-11-06",
-          "2026-11-07",
-          "2026-11-08",
-          "2026-11-09",
-          "2026-11-10",
-          "2026-11-11",
-          "2026-11-12",
-          "2026-11-13",
-          "2026-11-14",
-          "2026-11-15",
-          "2026-11-16",
-          "2026-11-18",
-          "2026-11-19",
-          "2026-11-20",
-          "2026-11-21",
-          "2026-11-22",
-          "2026-11-23",
-          "2026-11-24",
-          "2026-11-25",
-          "2026-11-26",
-          "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -5944,9 +5988,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 228,
+        "days_seen": 229,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -6178,7 +6222,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -6228,9 +6273,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 228,
+        "days_seen": 229,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -6462,7 +6507,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -6500,9 +6546,9 @@
         "summary": "1 source(s) | repo"
       },
       "memory": {
-        "days_seen": 228,
+        "days_seen": 229,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -6734,16 +6780,17 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
       "risk_level": "low"
     },
     {
-      "title": "1Password Security Incident",
-      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
-      "summary": "Score: 1702 | Comments: 725",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "summary": "Score: 937 | Comments: 362",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -6773,25 +6820,69 @@
         "summary": "1 source(s) | community"
       },
       "memory": {
-        "days_seen": 3,
-        "first_seen": "2026-11-26",
-        "last_seen": "2026-11-28",
-        "previous_score": 1.0,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "rising",
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-26",
-          "2026-11-27",
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
-      "lifecycle_state": "rising",
+      "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "AI made self-hosting fun again",
-      "url": "https://janlukas.blog/posts/ai-self-hosting",
-      "summary": "Score: 1107 | Comments: 509",
+      "title": "Silently degrading the model's capabilities is sabotage",
+      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+      "summary": "Score: 708 | Comments: 286",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "hot",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "Michael Nielsen took down his book on neural nets",
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "summary": "Score: 667 | Comments: 496",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -6822,305 +6913,23 @@
       },
       "memory": {
         "days_seen": 2,
-        "first_seen": "2026-11-27",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "new",
         "seen_dates": [
-          "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
       "risk_level": "low"
     },
     {
-      "title": "Group chat where your AI talks behind your back",
-      "url": "https://construct22.com/",
-      "summary": "Score: 692 | Comments: 286",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "hot",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [
-          {
-            "source_id": "huggingface-blog",
-            "source_type": "official",
-            "title": "Where scientists draw the line on AI agents",
-            "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
-            "summary": "",
-            "evidence_scope": "current-run"
-          }
-        ],
-        "verification_flags": [
-          "community",
-          "related-support"
-        ],
-        "summary": "1 source(s) | community | 1 related support"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Claude sabotaging ML research tasks?",
-      "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-      "summary": "Score: 648 | Comments: 300",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "hot",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Michael Nielsen took down his book on neural nets",
-      "url": "https://neuralnetworksanddeeplearning.com/",
-      "summary": "Score: 449 | Comments: 282",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "GPT 6.2 Astra Solves a Historical Mystery",
-      "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
-      "summary": "Score: 375 | Comments: 238",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "US Air Force's cloud computing platform hacked",
-      "url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
-      "summary": "Score: 338 | Comments: 209",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "The need for a formally verifiable mainstream programming language",
-      "url": "https://blainehansen.me/post/mainstream-verifiable-language/",
-      "summary": "Score: 319 | Comments: 302",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news",
-        "trending"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
       "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
       "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
-      "summary": "Score: 228 | Comments: 78",
+      "summary": "Score: 601 | Comments: 206",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7132,6 +6941,7 @@
       ],
       "tags": [
         "hacker-news",
+        "hot",
         "trending"
       ],
       "enrichment": {
@@ -7175,23 +6985,320 @@
         "summary": "1 source(s) | community | 3 related support"
       },
       "memory": {
-        "days_seen": 1,
+        "days_seen": 2,
         "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
+        "previous_score": 1.0,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "new",
+        "seen_dates": [
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "low"
+    },
+    {
+      "title": "Gmail \"Send as\" ends January 2027",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "summary": "Score: 323 | Comments: 195",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "\"What's Claude's fursona?\" and other questions",
-      "url": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
-      "summary": "Score: 189 | Comments: 181",
+      "title": "Loom seamlessly combines weaving, knitting and braiding",
+      "url": "https://news.cornell.edu/stories/2026/11/loom-seamlessly-combines-weaving-knitting-and-braiding",
+      "summary": "Score: 276 | Comments: 42",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "PocketBase has moved off GitHub",
+      "url": "https://github.com/pocketbase/pocketbase/issues/7872",
+      "summary": "Score: 235 | Comments: 97",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
+      "url": "https://tabernet.es/",
+      "summary": "Score: 216 | Comments: 72",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news",
+        "trending"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 2,
+        "first_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
+        "previous_score": 1.0,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "new",
+        "seen_dates": [
+          "2026-11-28",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "low"
+    },
+    {
+      "title": "Google will soon share Android developers' addresses publicly",
+      "url": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/",
+      "summary": "Score: 159 | Comments: 113",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 2,
+        "first_seen": "2026-11-27",
+        "last_seen": "2026-11-29",
+        "previous_score": 1.0,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "new",
+        "seen_dates": [
+          "2026-11-27",
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "rising",
+      "risk_level": "low"
+    },
+    {
+      "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
+      "url": "https://github.com/RiccardoSottini/AffrescoUI",
+      "summary": "Score: 116 | Comments: 88",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [
+          {
+            "source_id": "nvidia-embedded",
+            "source_type": "official",
+            "title": "Deploy Agentic-Ready AI at the Edge with Memory Efficiency in NVIDIA JetPack 7.2",
+            "url": "https://developer.nvidia.com/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "nvidia-embedded",
+            "source_type": "official",
+            "title": "Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA",
+            "url": "https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          },
+          {
+            "source_id": "google-ai-edge",
+            "source_type": "official",
+            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
+            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
+            "summary": "",
+            "evidence_scope": "current-run"
+          }
+        ],
+        "verification_flags": [
+          "community",
+          "related-support"
+        ],
+        "summary": "1 source(s) | community | 3 related support"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "At YC Startup School, No One Cares About Anything",
+      "url": "https://moresystem02.substack.com/p/at-yc-startup-school-no-one-cares",
+      "summary": "Score: 93 | Comments: 13",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7220,22 +7327,22 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "An introduction to uncertainty in machine learning",
-      "url": "https://chrhenning.com/blog/2026/introduction-to-uncertainty/",
-      "summary": "Score: 144 | Comments: 13",
+      "title": "Language Modeling Is Compression [pdf]",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf",
+      "summary": "Score: 81 | Comments: 16",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7256,57 +7363,30 @@
         "source_types": [
           "community"
         ],
-        "support_evidence": [
-          {
-            "source_id": "huggingface-blog",
-            "source_type": "official",
-            "title": "How to build and maintain an agentic evaluation",
-            "url": "https://huggingface.co/blog/agentic-evals",
-            "summary": "",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "google-ai-edge",
-            "source_type": "official",
-            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
-            "summary": "",
-            "evidence_scope": "current-run"
-          },
-          {
-            "source_id": "microsoft-research",
-            "source_type": "official",
-            "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
-            "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
-            "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
-            "evidence_scope": "current-run"
-          }
-        ],
+        "support_evidence": [],
         "verification_flags": [
-          "community",
-          "related-support"
+          "community"
         ],
-        "summary": "1 source(s) | community | 3 related support"
+        "summary": "1 source(s) | community"
       },
       "memory": {
-        "days_seen": 2,
-        "first_seen": "2026-11-27",
-        "last_seen": "2026-11-28",
-        "previous_score": 1.0,
-        "previous_confidence": "low",
-        "previous_lifecycle_state": "new",
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-27",
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
-      "lifecycle_state": "rising",
+      "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "Show HN: DragDropMath – Learn math by feel",
-      "url": "https://dragdropmath.com/",
-      "summary": "Score: 117 | Comments: 33 | Text: Hi HN!<p>I am a professional physicist and I shuffle symbols in equations and mathematical expressions all day long. During my PhD (almost 20 years ago) I noticed that it is as if the symbols have their own &#x27;physics&#x27;, which makes the wrong moves impossible and the right ones obvious.<p>So",
+      "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
+      "url": "https://github.com/Zabaca/peat",
+      "summary": "Score: 50 | Comments: 8",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7336,22 +7416,22 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
-      "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
-      "summary": "Score: 116 | Comments: 87",
+      "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
+      "url": "https://trost.co/venndetta/",
+      "summary": "Score: 40 | Comments: 19 | Text: Hi HN - I made a small daily puzzle&#x2F;trivia&#x2F;real-world knowledge game where you have to drag the Venn diagram to match the data. It&#x27;s a test of your intuition about real-world stats and data! Please check it out:<p><a href=\"https:&#x2F;&#x2F;trost.co&#x2F;venndetta&#x2F;\" rel=\"nofollow",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7362,139 +7442,8 @@
         "hacker-news"
       ],
       "tags": [
-        "hacker-news"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Build your own amp modeler: $78 DIY pedal kit from TONE3000",
-      "url": "https://www.guitarworld.com/gear/guitar-pedals/tone3000-daisy-audio-diy-pedal-kit",
-      "summary": "Score: 63 | Comments: 16",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
-      "url": "https://tabernet.es/",
-      "summary": "Score: 58 | Comments: 27",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [],
-        "verification_flags": [
-          "community"
-        ],
-        "summary": "1 source(s) | community"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Prospero: Bloat-free, native AI coding harness with ImGui",
-      "url": "https://github.com/skeeto/prospero",
-      "summary": "Score: 50 | Comments: 10",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news"
+        "hacker-news",
+        "show-hn"
       ],
       "enrichment": {
         "cross_source_count": 1,
@@ -7508,9 +7457,9 @@
           {
             "source_id": "microsoft-research",
             "source_type": "official",
-            "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
-            "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
-            "summary": "<p>AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. </p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/\">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
+            "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+            "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+            "summary": "<p>Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances.</p>\n<p>The post <a href=\"https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/\">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a> appeared first on <a href=\"https://www.microsoft.com/en-us/research\">Microsoft Research</a>.</p>",
             "evidence_scope": "current-run"
           }
         ],
@@ -7522,76 +7471,22 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
       "risk_level": "low"
     },
     {
-      "title": "Claude silently added rules to ignore users skintone preferences in our app",
-      "url": "https://twitter.com/jakozloski/status/2126281598517576049",
-      "summary": "Score: 28 | Comments: 8",
-      "primary_domain": "ai-llm-agent",
-      "matched_domains": [
-        "ai-llm-agent"
-      ],
-      "score": 1.0,
-      "evidence_count": 1,
-      "source_ids": [
-        "hacker-news"
-      ],
-      "tags": [
-        "hacker-news"
-      ],
-      "enrichment": {
-        "cross_source_count": 1,
-        "source_ids": [
-          "hacker-news"
-        ],
-        "source_types": [
-          "community"
-        ],
-        "support_evidence": [
-          {
-            "source_id": "google-ai-edge",
-            "source_type": "official",
-            "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-            "url": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/",
-            "summary": "",
-            "evidence_scope": "current-run"
-          }
-        ],
-        "verification_flags": [
-          "community",
-          "related-support"
-        ],
-        "summary": "1 source(s) | community | 1 related support"
-      },
-      "memory": {
-        "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
-        "seen_dates": [
-          "2026-11-28"
-        ]
-      },
-      "lifecycle_state": "new",
-      "risk_level": "low"
-    },
-    {
-      "title": "Synthetic fuel from sunlight, water and air",
-      "url": "https://blog.terraformindustries.com/2026/11/24/terraform-industries-activates-muroc-desert-test-site/",
-      "summary": "Score: 22 | Comments: 6",
+      "title": "Nightmare mode: simulating disk failures",
+      "url": "https://antithesis.com/blog/2026/nightmare-mode/",
+      "summary": "Score: 34 | Comments: 5",
       "primary_domain": "ai-llm-agent",
       "matched_domains": [
         "ai-llm-agent"
@@ -7620,13 +7515,155 @@
       },
       "memory": {
         "days_seen": 1,
-        "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
         "previous_score": 0.0,
         "previous_confidence": "",
         "previous_lifecycle_state": "",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "The Comprehensive Guide to Encrypted Inference with Tees",
+      "url": "https://trynito.ai/blog/encrypted-inference-tees",
+      "summary": "Score: 31 | Comments: 9",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "Conductive Dyes Could Turn Hair into EEG Electrodes",
+      "url": "https://spectrum.ieee.org/hair-dye-eeg-electroencephalography",
+      "summary": "Score: 28 | Comments: 3",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [],
+        "verification_flags": [
+          "community"
+        ],
+        "summary": "1 source(s) | community"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
+        ]
+      },
+      "lifecycle_state": "new",
+      "risk_level": "low"
+    },
+    {
+      "title": "ML compiler eng, your job is NP-hard",
+      "url": "https://ianbarber.blog/2026/11/24/ml-compiler-eng-your-job-is-np-hard/",
+      "summary": "Score: 27 | Comments: 5",
+      "primary_domain": "ai-llm-agent",
+      "matched_domains": [
+        "ai-llm-agent"
+      ],
+      "score": 1.0,
+      "evidence_count": 1,
+      "source_ids": [
+        "hacker-news"
+      ],
+      "tags": [
+        "hacker-news"
+      ],
+      "enrichment": {
+        "cross_source_count": 1,
+        "source_ids": [
+          "hacker-news"
+        ],
+        "source_types": [
+          "community"
+        ],
+        "support_evidence": [
+          {
+            "source_id": "huggingface-blog",
+            "source_type": "official",
+            "title": "Why your fine-tuning job takes longer than the FLOPs say",
+            "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+            "summary": "",
+            "evidence_scope": "current-run"
+          }
+        ],
+        "verification_flags": [
+          "community",
+          "related-support"
+        ],
+        "summary": "1 source(s) | community | 1 related support"
+      },
+      "memory": {
+        "days_seen": 1,
+        "first_seen": "2026-11-29",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.0,
+        "previous_confidence": "",
+        "previous_lifecycle_state": "",
+        "seen_dates": [
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "new",
@@ -7664,9 +7701,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 4,
+        "days_seen": 5,
         "first_seen": "2026-11-25",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7674,7 +7711,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7712,9 +7750,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 4,
+        "days_seen": 5,
         "first_seen": "2026-11-25",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7722,7 +7760,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7785,9 +7824,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 4,
+        "days_seen": 5,
         "first_seen": "2026-11-25",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7795,7 +7834,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7832,9 +7872,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 5,
+        "days_seen": 6,
         "first_seen": "2026-05-07",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7843,7 +7883,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7881,9 +7922,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 5,
+        "days_seen": 6,
         "first_seen": "2026-11-24",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7892,7 +7933,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7930,9 +7972,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 6,
+        "days_seen": 7,
         "first_seen": "2026-11-18",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -7942,7 +7984,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -7990,9 +8033,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 5,
+        "days_seen": 6,
         "first_seen": "2026-11-24",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8001,7 +8044,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8065,9 +8109,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 29,
+        "days_seen": 30,
         "first_seen": "2026-10-31",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8100,7 +8144,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8138,9 +8183,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 37,
+        "days_seen": 38,
         "first_seen": "2026-10-23",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8181,7 +8226,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8219,9 +8265,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 38,
+        "days_seen": 39,
         "first_seen": "2026-10-22",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 1.0,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8263,7 +8309,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8300,9 +8347,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 41,
+        "days_seen": 42,
         "first_seen": "2026-06-18",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8347,7 +8394,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8384,9 +8432,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 32,
+        "days_seen": 33,
         "first_seen": "2026-10-28",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8422,7 +8470,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8459,9 +8508,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 44,
+        "days_seen": 45,
         "first_seen": "2026-05-11",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8509,7 +8558,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8546,9 +8596,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -8784,7 +8834,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -8847,9 +8898,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -9085,7 +9136,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -9148,9 +9200,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -9386,7 +9438,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -9449,9 +9502,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -9687,7 +9740,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -9750,9 +9804,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -9988,7 +10042,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10051,9 +10106,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 15,
+        "days_seen": 16,
         "first_seen": "2026-11-14",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10072,7 +10127,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10135,9 +10191,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 85,
+        "days_seen": 86,
         "first_seen": "2026-09-05",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10226,7 +10282,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10289,9 +10346,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 31,
+        "days_seen": 32,
         "first_seen": "2026-10-29",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10326,7 +10383,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10363,9 +10421,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 40,
+        "days_seen": 41,
         "first_seen": "2026-10-20",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10409,7 +10467,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10464,9 +10523,9 @@
         "summary": "1 source(s) | official | 2 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10702,7 +10761,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -10749,9 +10809,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -10987,7 +11047,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11034,9 +11095,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -11272,7 +11333,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11335,9 +11397,9 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 232,
+        "days_seen": 233,
         "first_seen": "2026-04-09",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -11573,7 +11635,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11610,17 +11673,18 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 1,
+        "days_seen": 2,
         "first_seen": "2026-11-28",
-        "last_seen": "2026-11-28",
-        "previous_score": 0.0,
-        "previous_confidence": "",
-        "previous_lifecycle_state": "",
+        "last_seen": "2026-11-29",
+        "previous_score": 0.3,
+        "previous_confidence": "low",
+        "previous_lifecycle_state": "new",
         "seen_dates": [
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
-      "lifecycle_state": "new",
+      "lifecycle_state": "rising",
       "risk_level": "low"
     },
     {
@@ -11680,16 +11744,17 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 3,
+        "days_seen": 4,
         "first_seen": "2026-11-26",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11752,16 +11817,17 @@
         "summary": "1 source(s) | official | 3 related support"
       },
       "memory": {
-        "days_seen": 3,
+        "days_seen": 4,
         "first_seen": "2026-11-26",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
         "seen_dates": [
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11816,9 +11882,9 @@
         "summary": "1 source(s) | official | 2 related support"
       },
       "memory": {
-        "days_seen": 8,
+        "days_seen": 9,
         "first_seen": "2026-11-21",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -11830,7 +11896,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11877,9 +11944,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 8,
+        "days_seen": 9,
         "first_seen": "2026-11-21",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -11891,7 +11958,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11928,9 +11996,9 @@
         "summary": "1 source(s) | official"
       },
       "memory": {
-        "days_seen": 10,
+        "days_seen": 11,
         "first_seen": "2026-11-19",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -11944,7 +12012,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -11991,9 +12060,9 @@
         "summary": "1 source(s) | official | 1 related support"
       },
       "memory": {
-        "days_seen": 10,
+        "days_seen": 11,
         "first_seen": "2026-11-19",
-        "last_seen": "2026-11-28",
+        "last_seen": "2026-11-29",
         "previous_score": 0.3,
         "previous_confidence": "low",
         "previous_lifecycle_state": "rising",
@@ -12007,7 +12076,8 @@
           "2026-11-25",
           "2026-11-26",
           "2026-11-27",
-          "2026-11-28"
+          "2026-11-28",
+          "2026-11-29"
         ]
       },
       "lifecycle_state": "rising",
@@ -12015,7 +12085,7 @@
     }
   ],
   "predictions": [
-    "AI代理安全与效率的张力将在短期主导该领域议程：Lazarus揭示的休眠神经元后门使'代理权限越大、危害越深'成为可验证风险，防御侧将优先走向权限收敛与行为审计，而非等待完美检测方案；TokenEconomizer代表的经验复用路线价值取决于迁移可靠性验证，短期宜小范围对照实验而非生产全量采纳；NVIDIA边缘性能宣称应维持'宣称—验证'分级标注，采购决策需等待完整基准与第三方复现。整体判断为风险披露先行、防御工具跟进、性能宣称待验证的过渡期。"
+    "本轮信号的核心结构是能力扩张快于验证机制：边缘性能、代理权限、模型分发与成本优化四线并进，但独立量化验证与安全审计普遍缺位。短期（3-6个月）内，NVIDIA 6.4x 与 TokenEconomizer 应标注为待验证的厂商宣称，不构成选型依据；Lazarus 与 GGUF 恶意模型事件指向代理安全边界从“输出可信”转向“模型内部被植入行为”，应优先纳入权限设计与供应链校验。整体置信度低，建议以观察项与验证动作替代确定性判断。"
   ],
   "sources": {
     "github": {
