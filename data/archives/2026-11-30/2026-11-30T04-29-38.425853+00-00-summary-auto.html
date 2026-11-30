@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动情报快报</title>
+<style>
+  :root {
+    --bg:#0d1117; --bg2:#161b22; --bg3:#1c2333; --border:#30363d;
+    --text:#e6edf3; --text2:#8b949e; --accent:#58a6ff; --green:#3fb950;
+    --orange:#d29922; --red:#f85149; --purple:#bc8cff; --radius:8px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  }
+  * { box-sizing:border-box;margin:0;padding:0; }
+  body { background:var(--bg);color:var(--text);line-height:1.6; }
+  .wrap { max-width:960px;margin:0 auto;padding:24px 20px 48px; }
+  header { text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px; }
+  header h1 { font-size:1.8em;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+  header .meta { color:var(--text2);font-size:.9em;margin-top:8px; }
+  header .stats { display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  header .stat-pill { background:var(--bg3);padding:4px 14px;border-radius:20px;font-size:.85em;color:var(--text2);border:1px solid var(--border); }
+  .stage-badges { display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  .stage-badge { background:var(--bg3);padding:3px 12px;border-radius:6px;font-size:.82em;border:1px solid var(--stage-color,#666);color:var(--text2); }
+  .section { margin-bottom:28px; }
+  .section-title { font-size:1.25em;font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--accent); }
+  .judgment { font-size:1.35em;font-weight:700;text-align:center;padding:20px;background:var(--bg2);border-radius:var(--radius);border-left:4px solid var(--accent); }
+  .grid-2 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px; }
+  .card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px; }
+  .card h4 { color:var(--accent);margin-bottom:10px;font-size:.95em; }
+  .card ul { padding-left:18px;color:var(--text2); }
+  .card li { margin-bottom:4px; }
+  .signal-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:border-color .2s; }
+  .signal-card:hover { border-color:var(--accent); }
+  .signal-header { display:flex;justify-content:space-between;align-items:start;margin-bottom:10px; }
+  .signal-header h3 { font-size:1em;color:var(--text); }
+  .badge { font-size:.75em;padding:2px 10px;border-radius:12px;font-weight:600; }
+  .badge--high { background:#1a3a2a;color:var(--green); }
+  .badge--medium { background:#3a3020;color:var(--orange); }
+  .badge--low { background:#3a2220;color:var(--red); }
+  .signal-body p { margin:4px 0;color:var(--text2);font-size:.9em; }
+  .signal-link { display:inline-block;margin-top:10px;font-size:.85em;color:var(--accent);text-decoration:none; }
+  .signal-link:hover { text-decoration:underline; }
+  .forecast-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0; }
+  .forecast-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px; }
+  .forecast-card h4 { font-size:.9em;margin-bottom:8px; }
+  .forecast-card--best { border-left:3px solid var(--green); }
+  .forecast-card--worst { border-left:3px solid var(--red); }
+  .forecast-card--likely { border-left:3px solid var(--accent); }
+  .forecast-card p { font-size:.88em;color:var(--text2); }
+  .risk-note { background:#3a2220;border:1px solid var(--red);border-radius:var(--radius);padding:12px 16px;margin-top:12px;color:#fdaebb;font-size:.9em; }
+  .domain-tag { display:inline-block;font-size:.72em;background:var(--bg3);color:var(--text2);padding:1px 8px;border-radius:10px;margin-left:8px; }
+  table.signals-table { width:100%;border-collapse:collapse;margin-top:10px;font-size:.88em; }
+  .signals-table th,.signals-table td { padding:8px 12px;text-align:left;border-bottom:1px solid var(--border); }
+  .signals-table th { background:var(--bg3);color:var(--text2);font-weight:600;position:sticky;top:0; }
+  .signals-table tr:hover td { background:var(--bg2); }
+  footer { text-align:center;padding:24px 0;border-top:1px solid var(--border);margin-top:40px;color:var(--text2);font-size:.82em; }
+  @media(max-width:640px) { header h1 { font-size:1.4em; } .grid-2 { grid-template-columns:1fr; } .forecast-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>自动情报快报</h1>
+    <div class="meta">生成时间：2026-11-30T04:29:38.425853+00:00</div>
+    <div class="stats">
+      <span class="stat-pill">📡 87 条原始信息</span>
+      <span class="stat-pill">🎯 82 个主题</span>
+      <span class="stat-pill">📊 3 个重点分析</span>
+    </div>
+    <div class="stage-badges"><span class="stage-badge" style="--stage-color:#10b981">analysis: ok</span><span class="stage-badge" style="--stage-color:#10b981">summary: ok</span><span class="stage-badge" style="--stage-color:#10b981">forecast: ok</span></div>
+  </header>
+
+  <section id="judgment" class="section">
+    <div class="judgment">微软研究院同日发布三项AI智能体研究——经验复用降本、休眠神经元后门、意图级形式化验证——共同指向一个核心命题：智能体的自主能力越强，其成本控制、安全边界与可信验证就越需要新的机制层来约束。</div>
+  </section>
+
+  <section id="executive-summary" class="section">
+    <h2 class="section-title">执行摘要</h2>
+    <ul><li>微软研究院集中发布三项AI智能体相关研究：TokenEconomizer通过复用历史会话经验降低编程智能体的token与计算成本；Lazarus揭示可通过重编程休眠神经元在AI代理中植入隐蔽后门；PDD Kit则将验证对象从代码实现上移到开发者意图，用形式化规范为AI生成的全栈Web应用提供可信保证。</li><li>三者分别对应智能体落地的三大瓶颈：经济性（成本）、安全性（后门与工具权限滥用）、可信性（AI生成代码的审查与验证），且均以&#x27;智能体自主执行&#x27;为前提展开，说明自主性带来的收益与风险正在同步放大。</li><li>NVIDIA宣称TensorRT Edge-LLM在Jetson AGX Thor上于MLPerf Edge Agentic基准实现6.4倍加速，但仅有厂商博客标题级证据，缺乏方法细节与第三方复现，应视为待验证的生态卡位声明。</li><li>Google Antigravity ACP的&#x27;custom-agent&#x27;被曝每token消耗4倍配额（HN热度621分/299评论），以及vLLM作为高吞吐LLM推理引擎的持续受关注，共同反映智能体与推理基础设施层面的成本与效率问题正成为开发者社区的焦点。</li></ul>
+  </section>
+
+  <section id="key-insights" class="section">
+    <h2 class="section-title">关键洞察</h2>
+    <ul><li>三项微软研究构成智能体落地的&#x27;约束三角&#x27;：经济性（TokenEconomizer）、安全性（Lazarus）、可信性（PDD Kit），且三者都以智能体自主执行为前提——自主性越强，越需要独立的成本、安全与验证机制层来兜底，而非依赖模型本身的可控性假设。</li><li>TokenEconomizer与PDD Kit共享同一底层逻辑：把&#x27;重复劳动&#x27;抽象掉——前者抽象掉重复学习，后者抽象掉逐行审查；两者的有效性都取决于抽象层（经验/意图）能否被准确表达与迁移，这是AI工程化从&#x27;生成&#x27;走向&#x27;治理&#x27;的共同瓶颈。</li><li>Lazarus与PDD Kit形成安全与可信的两面：一个说明智能体可被武器化，一个说明智能体产出需要被形式化约束；二者共同指向&#x27;智能体权限与产出的治理层&#x27;将成为下一阶段AI基础设施的必争之地。</li><li>本期证据结构呈现明显的&#x27;研究强、产品弱&#x27;特征：微软三项研究有明确方法与洞察，而NVIDIA与Antigravity条目仅有标题级或社区热度级证据，说明厂商性能宣示与社区争议需要与可验证研究区别对待。</li></ul>
+  </section>
+
+  <section id="mainlines" class="section">
+    <h2 class="section-title">重点主线</h2>
+    <ul style="padding-left:20px;"><li><strong>TokenEconomizer：以经验复用压缩智能体推理成本</strong> 它把&#x27;从历史会话中学习&#x27;作为降低token消耗的手段，直指智能体规模化部署中最现实的成本约束；成败关键在于经验迁移到新任务时能否不牺牲成功率，这决定了该思路是可复用方法论还是特定场景技巧。</li>
+<li><strong>Lazarus后门：休眠神经元成为AI代理的新攻击面</strong> 该技术表明后门可潜伏于模型休眠神经元中，在隐藏触发器下让具备工具/终端权限的代理执行恶意代码；这意味着智能体的自主执行能力本身就是安全边界，模型行为可控性的传统假设需要重新审视。</li>
+<li><strong>PDD Kit：把验证对象从代码上移到开发者意图</strong> 面对AI生成代码规模远超人工逐行审查的现实，PDD Kit用Verus形式化规范作为意图与实现之间的契约层，让开发者审查意图而非代码；其杠杆点与瓶颈同在——意图能否被完整、无歧义地形式化。</li></ul>
+  </section>
+
+  <section id="memory" class="section">
+    <h2 class="section-title">跨日主线记忆</h2>
+    <ul style="padding-left:20px;"><li><strong>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 234 天 · 1 source(s) | official | 3 related support</li><li><strong>Q3&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 234 天 · 1 source(s) | official | 2 related support</li><li><strong>Q2&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 234 天 · 1 source(s) | official | 2 related support</li><li><strong>Kimi 开放平台：新功能发布记录</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 234 天 · 1 source(s) | official</li><li><strong>Kimi K2 Turbo API 价格调整通知</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 234 天 · 1 source(s) | official | 3 related support</li></ul>
+  </section>
+
+  <section id="topics" class="section">
+    <h2 class="section-title">重点主题分析</h2>
+    <div class="signal-card">
+                <div class="signal-header">
+                  <h3>TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</h3>
+                  <span class="badge badge--medium">medium</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>降低 token 与计算成本 vs 维持任务成功率不下降</p>
+                  <p><strong>核心洞察：</strong>TokenEconomizer 的核心价值在于把&#x27;经验复用&#x27;作为降低智能体推理成本的手段，其成败取决于历史经验迁移到新任务时能否在不牺牲成功率的前提下真正减少重复计算。</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official | 3 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://openai.com/business/customer-stories/intentful-dots" target="_blank" rel="noopener">How Intentful uses dots to make more time for growth</a></li><li>official | <a href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a></li><li>official | <a href="https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/" target="_blank" rel="noopener">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</h3>
+                  <span class="badge badge--medium">medium</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>AI代理的工具/终端访问能力 vs 后门触发后的恶意代码执行风险</p>
+                  <p><strong>核心洞察：</strong>Lazarus表明后门可潜伏于模型休眠神经元中，使具备工具权限的AI代理在隐蔽触发下变为攻击载体，AI代理的自主执行能力正成为新的安全边界。</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official | 3 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a></li><li>official | <a href="https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/" target="_blank" rel="noopener">From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence</a></li><li>official | <a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>Formally verifying agent-written full-stack web apps with PDD Kit</h3>
+                  <span class="badge badge--medium">medium</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-x-electronics</p>
+                  <p><strong>主要矛盾：</strong>AI生成代码的规模与速度远超人类逐行审查能力，而现有软件质量保障手段（人工审查、测试）无法在同等速度下提供可信保证</p>
+                  <p><strong>核心洞察：</strong>PDD Kit的本质是把验证对象从&#x27;代码实现&#x27;上移到&#x27;开发者意图&#x27;，用形式化规范作为AI生成代码与人类信任之间的契约层，但其有效性取决于意图能否被完整、无歧义地形式化——这既是杠杆点也是瓶颈</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>暂无</li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+  </section>
+
+  <section id="forecast" class="section">
+        <h2 class="section-title">📈 短期推演</h2>
+        <div class="forecast-grid">
+          <div class="forecast-card forecast-card--best"><h4>乐观情景</h4><p>微软三项研究（TokenEconomizer、Lazarus、PDD Kit）在6-12个月内形成可复用的智能体治理工具链雏形：经验复用被验证可在跨代码库场景下降本且成功率不显著下降，形式化验证在边界清晰的模块上覆盖率提升，Lazarus推动工具权限最小化与供应链审计成为行业默认实践；NVIDIA边缘性能声明获第三方复现，vLLM等推理基础设施持续降低单位token成本，智能体规模化部署的经济性、安全性与可信性同步改善。</p></div>
+          <div class="forecast-card forecast-card--worst"><h4>悲观情景</h4><p>经验复用在新任务上迁移失效导致成功率下降，抵消成本收益；Lazarus类后门被证实可低成本植入并绕过现有审计，引发对具备终端权限的AI代理的信任危机与部署冻结；PDD Kit因意图形式化成本高、覆盖率有限而难以在快速迭代工程中落地；NVIDIA 6.4倍声明缺乏复现而被视为营销噪音，边缘Agentic LLM落地受功耗与成本约束推迟。整体上智能体自主能力的收益被安全与验证成本侵蚀。</p></div>
+          <div class="forecast-card forecast-card--likely"><h4>最可能情景</h4><p>未来3-6个月，微软三项研究停留在方法论与试点阶段，TokenEconomizer与PDD Kit在有限场景获得早期验证但尚未形成标准工具链；Lazarus提升业界对智能体工具权限与模型供应链安全的关注，推动权限最小化与审计清单讨论，但短期无大规模攻击事件公开；NVIDIA声明维持厂商叙事热度，等待MLPerf官方记录与第三方复现；社区对配额消耗与推理效率的敏感度持续，vLLM等基础设施关注度稳定。整体呈&#x27;研究强、产品弱、治理议题升温&#x27;格局。</p></div>
+        </div>
+        <p><strong>关键变量：</strong></p>
+        <ul><li>TokenEconomizer经验迁移在跨代码库/新任务场景下的成功率保持与降本幅度</li><li>Lazarus后门的实际植入成本、触发器检测难度及是否出现公开滥用案例</li><li>PDD Kit意图形式化的覆盖率、成本与在快速迭代工程中的可落地性</li><li>MLPerf Edge Agentic基准官方提交记录与NVIDIA 6.4倍声明的第三方复现结果</li><li>Google Antigravity ACP 4倍配额消耗争议的成因确认与厂商回应</li><li>vLLM等推理引擎的版本迭代与单位token成本下降趋势</li><li>企业对具备工具/终端权限AI代理的权限最小化与供应链审计采纳速度</li></ul>
+        <p><strong>结论：</strong>短期（3-6个月）内，本期信号的核心影响不在产品落地，而在议题设定：智能体自主性带来的成本、安全与可信三重约束正被研究界系统化提出，但证据结构呈&#x27;研究强、产品弱&#x27;，NVIDIA与Antigravity条目仅有标题级或社区热度级证据，不足以支撑确定性判断。最可能路径是治理议题升温、试点验证起步、厂商声明待复现；建议以情景分析而非单一预测对待，重点跟踪TokenEconomizer的迁移成功率与Lazarus的滥用证据两条杠杆变量。</p>
+      </section>
+
+  <section id="limitations" class="section">
+    <h2 class="section-title">局限性</h2>
+    <ul><li>NVIDIA TensorRT Edge-LLM条目仅有单条厂商博客标题，证据片段为空，6.4倍加速的基准配置、对比基线、功耗与散热条件均未知，无法独立评估。</li><li>Google Antigravity ACP条目仅有HN热度数据（621分/299评论），缺少issue正文与技术细节，4倍配额消耗的成因与影响范围无法确认。</li><li>vLLM条目仅为curated-repos的单行描述，无版本、性能或生态动态信息，不足以支撑趋势判断。</li><li>微软三项研究的confidence均为medium，Lazarus与PDD Kit的实际攻击成功率、形式化覆盖率等关键量化指标未在输入中给出，洞察基于研究定位而非实测数据。</li><li>各主题分属不同来源与证据深度，跨主题的&#x27;约束三角&#x27;综合属于分析性归纳，尚未经过统一框架下的交叉验证。</li></ul>
+  </section>
+
+  <p class="risk-note">⚠️ NVIDIA TensorRT Edge-LLM条目仅有单条厂商博客标题，证据片段为空，6.4倍加速的基准配置、对比基线、功耗与散热条件均未知，无法独立评估。</p>
+
+  <section id="actions" class="section">
+    <h2 class="section-title">行动建议</h2>
+    <ul><li>对NVIDIA 6.4倍加速声明，追踪MLPerf Edge Agentic基准的官方提交记录与第三方复现，核实基准配置与真实工作负载泛化能力后再纳入技术选型参考。</li><li>对Lazarus后门，评估现有AI代理部署中工具/终端权限的最小化原则与触发器检测手段，将&#x27;休眠神经元可重编程&#x27;纳入模型供应链安全审计清单。</li><li>对PDD Kit，在AI生成代码占比高的项目中试点&#x27;意图级审查+形式化规范&#x27;流程，优先选择边界清晰、易形式化的模块，评估意图形式化的成本与覆盖率。</li><li>对TokenEconomizer，在编程智能体工作流中设计经验复用与成功率对照实验，验证经验迁移在跨代码库场景下的实际降本效果。</li><li>对Antigravity ACP配额争议与vLLM动态，持续跟踪社区issue与版本更新，作为智能体工具链成本透明度与推理效率的先行指标。</li></ul>
+  </section>
+
+  <section id="all-signals" class="section">
+    <h2 class="section-title">全部信号</h2>
+    <table class="signals-table"><thead><tr><th>信号</th><th>评分</th><th>证据数</th><th>来源</th></tr></thead><tbody><tr><td>TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor<span class="domain-tag">ai-llm-agent</span></td><td>2.6</td><td>1</td><td><a href="https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>vllm-project/vllm<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Google Antigravity ACP using &quot;custom-agent&quot; consumes 4x quota per token<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Formally verifying agent-written full-stack web apps with PDD Kit<span class="domain-tag">ai-x-electronics</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery<span class="domain-tag">ai-llm-agent</span></td><td>2.1</td><td>2</td><td><a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>The M-Vave FM-1 FM Synthesizer and the Success of Open Source<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://www.hashbangcode.com/article/m-vave-fm-1-fm-synthesizer-and-success-open-source" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://platform.moonshot.cn/blog/posts/k2-think" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Post-Train NVIDIA Cosmos 3 Edge for On-Device Robot Control<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>NVIDIA JetPack 7.2.1 Adds Agentic Video Skills and T3000 Emulation<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/nvidia-jetpack-7-2-1-adds-agentic-video-skills-and-t3000-emulation/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Deploy Agentic-Ready AI at the Edge with Memory Efficiency in NVIDIA JetPack 7.2<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Q3&#x27;25: Technology Update – Low Precision and Model Optimization<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://blog.openvino.ai/blog-posts/q325-technology-update---low-precision-and-model-optimization" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Q2&#x27;25: Technology Update – Low Precision and Model Optimization<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://blog.openvino.ai/blog-posts/q225-technology-update---low-precision-and-model-optimization" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://huggingface.co/blog/training-swarms" target="_blank" rel="noopener">链接 →</a></td></tr></tbody></table>
+  </section>
+
+  <footer>
+    <p>VS_AI 情报采集系统自动生成 · 数据来源：RSS / GitHub / 官方网站</p>
+  </footer>
+</div>
+</body>
+</html>
