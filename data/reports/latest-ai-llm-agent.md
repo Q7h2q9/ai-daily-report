@@ -1,58 +1,40 @@
 # AI / 大模型 / Agent
 
-生成时间：2026-11-30T04:29:38.425853+00:00
+生成时间：2026-12-01T12:10:11.633486+00:00
 
 ## 一句话判断
-微软研究院同日发布三项AI智能体研究——经验复用降本、休眠神经元后门、意图级形式化验证——共同指向一个核心命题：智能体的自主能力越强，其成本控制、安全边界与可信验证就越需要新的机制层来约束。
+今日 AI/LLM 领域热点集中在成本优化与边缘推理的性能宣称，以及 Agent 工程化实践，但多数高热度话题证据链单薄，宜作为信号跟踪而非定论。
 
 ## 执行摘要
-- 本领域当前命中 78 个主题。
+- 本领域当前命中 69 个主题。
 
 ## 关键洞察
-- TokenEconomizer 的核心价值在于把'经验复用'作为降低智能体推理成本的手段，其成败取决于历史经验迁移到新任务时能否在不牺牲成功率的前提下真正减少重复计算。
-- Lazarus表明后门可潜伏于模型休眠神经元中，使具备工具权限的AI代理在隐蔽触发下变为攻击载体，AI代理的自主执行能力正成为新的安全边界。
-- 这是 NVIDIA 通过 MLPerf Edge Agentic 基准强化其 Jetson 边缘 AI 叙事的一次厂商侧性能宣示，6.4x 数字具有营销与生态卡位价值，但在缺乏方法细节和第三方验证前应视为待验证的厂商声明而非既成事实
+- 这是一条高热度但证据单薄的成本优化案例，晨报宜将其定位为'值得关注的工程实践信号'而非已验证结论，重点提示读者关注其准确率口径与可复现性
+- 这是 NVIDIA 借 MLPerf Edge Agentic 基准为 Jetson AGX Thor 边缘 LLM 推理能力做的厂商自证式性能背书，6.4x 数字具备营销价值但证据链单薄，晨报宜作为产品动态提示而非性能定论。
+- 这是一个高热度但低信息密度的技术话题候选，其新闻价值目前建立在社区关注度而非可验证的技术内容上，晨报采用前需补充原始帖子内容或技术细节，否则只能作为'热议话题'而非'技术事实'呈现。
 
 ## 重点主线
-- TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient：TokenEconomizer 的核心价值在于把'经验复用'作为降低智能体推理成本的手段，其成败取决于历史经验迁移到新任务时能否在不牺牲成功率的前提下真正减少重复计算。
-- Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents：Lazarus表明后门可潜伏于模型休眠神经元中，使具备工具权限的AI代理在隐蔽触发下变为攻击载体，AI代理的自主执行能力正成为新的安全边界。
+- DoorDash reduced LLM search costs by 98% without losing accuracy：这是一条高热度但证据单薄的成本优化案例，晨报宜将其定位为'值得关注的工程实践信号'而非已验证结论，重点提示读者关注其准确率口径与可复现性
+- TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor：这是 NVIDIA 借 MLPerf Edge Agentic 基准为 Jetson AGX Thor 边缘 LLM 推理能力做的厂商自证式性能背书，6.4x 数字具备营销价值但证据链单薄，晨报宜作为产品动态提示而非性能定论。
 
 ## 跨日主线记忆
 - 暂无
 
 ## 重点主题分析
-### TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient
+### DoorDash reduced LLM search costs by 98% without losing accuracy
 - 主领域：ai-llm-agent
-- 主要矛盾：降低 token 与计算成本 vs 维持任务成功率不下降
-- 核心洞察：TokenEconomizer 的核心价值在于把'经验复用'作为降低智能体推理成本的手段，其成败取决于历史经验迁移到新任务时能否在不牺牲成功率的前提下真正减少重复计算。
-- 置信度：medium
-- 生命周期：rising
+- 主要矛盾：厂商自述的极端成本优化成果 vs 缺乏独立可验证的技术细节与准确率基准
+- 核心洞察：这是一条高热度但证据单薄的成本优化案例，晨报宜将其定位为'值得关注的工程实践信号'而非已验证结论，重点提示读者关注其准确率口径与可复现性
+- 置信度：low
+- 生命周期：new
 - 风险等级：medium
-- 交叉印证：1 source(s) | official | 3 related support
-- 链接：https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/
-
-- 佐证：official | How Intentful uses dots to make more time for growth | https://openai.com/business/customer-stories/intentful-dots
-- 佐证：official | Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents | https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/
-- 佐证：official | From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence | https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/
-
-### Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents
-- 主领域：ai-llm-agent
-- 主要矛盾：AI代理的工具/终端访问能力 vs 后门触发后的恶意代码执行风险
-- 核心洞察：Lazarus表明后门可潜伏于模型休眠神经元中，使具备工具权限的AI代理在隐蔽触发下变为攻击载体，AI代理的自主执行能力正成为新的安全边界。
-- 置信度：medium
-- 生命周期：rising
-- 风险等级：medium
-- 交叉印证：1 source(s) | official | 3 related support
-- 链接：https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/
-
-- 佐证：official | TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient | https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/
-- 佐证：official | From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence | https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/
-- 佐证：official | On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery | https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/
+- 交叉印证：1 source(s) | community
+- 链接：https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/
 
 ### TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor
 - 主领域：ai-llm-agent
-- 主要矛盾：NVIDIA 宣称的边缘 Agentic LLM 6.4x 性能优势 vs 证据仅为单条厂商博客标题、缺少可验证的基准配置与独立复现
-- 核心洞察：这是 NVIDIA 通过 MLPerf Edge Agentic 基准强化其 Jetson 边缘 AI 叙事的一次厂商侧性能宣示，6.4x 数字具有营销与生态卡位价值，但在缺乏方法细节和第三方验证前应视为待验证的厂商声明而非既成事实
+- 主要矛盾：NVIDIA 官方单方面发布的 6.4x 性能宣称 vs 缺乏可独立验证的基准细节与第三方复现
+- 核心洞察：这是 NVIDIA 借 MLPerf Edge Agentic 基准为 Jetson AGX Thor 边缘 LLM 推理能力做的厂商自证式性能背书，6.4x 数字具备营销价值但证据链单薄，晨报宜作为产品动态提示而非性能定论。
 - 置信度：low
 - 生命周期：rising
 - 风险等级：medium
@@ -61,22 +43,30 @@
 
 - 佐证：official | Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson | https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/
 - 佐证：official | Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA | https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/
-- 佐证：official | Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference | https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin
+- 佐证：official | Deploy Agentic-Ready AI at the Edge with Memory Efficiency in NVIDIA JetPack 7.2 | https://developer.nvidia.com/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/
+
+### I built an LLM where Gemini 4 wrote the initial weights as code
+- 主领域：ai-llm-agent
+- 主要矛盾：标题所宣称的技术突破性与证据片段仅提供社区热度、缺乏任何可验证技术实质之间的矛盾
+- 核心洞察：这是一个高热度但低信息密度的技术话题候选，其新闻价值目前建立在社区关注度而非可验证的技术内容上，晨报采用前需补充原始帖子内容或技术细节，否则只能作为'热议话题'而非'技术事实'呈现。
+- 置信度：low
+- 生命周期：new
+- 风险等级：medium
+- 交叉印证：1 source(s) | community
+- 链接：https://weights-as-code.pages.dev/
 
 ## 短期推演
-- 观察：未来3-6个月，微软三项研究停留在方法论与试点阶段，TokenEconomizer与PDD Kit在有限场景获得早期验证但尚未形成标准工具链；Lazarus提升业界对智能体工具权限与模型供应链安全的关注，推动权限最小化与审计清单讨论，但短期无大规模攻击事件公开；NVIDIA声明维持厂商叙事热度，等待MLPerf官方记录与第三方复现；社区对配额消耗与推理效率的敏感度持续，vLLM等基础设施关注度稳定。整体呈'研究强、产品弱、治理议题升温'格局。
-- 结论：短期（3-6个月）内，本期信号的核心影响不在产品落地，而在议题设定：智能体自主性带来的成本、安全与可信三重约束正被研究界系统化提出，但证据结构呈'研究强、产品弱'，NVIDIA与Antigravity条目仅有标题级或社区热度级证据，不足以支撑确定性判断。最可能路径是治理议题升温、试点验证起步、厂商声明待复现；建议以情景分析而非单一预测对待，重点跟踪TokenEconomizer的迁移成功率与Lazarus的滥用证据两条杠杆变量。
+- 观察：短期内这些话题仍以厂商自述与社区热议为主，独立验证有限：DoorDash 与 NVIDIA 的激进数字维持'待验证信号'状态，可能补充部分技术细节但难有完整第三方复现；Agent 工程化（多 Agent 协作、Harness、指令文件）讨论热度延续并出现更多实践分享，但尚未形成可交叉验证的共识；Gemini 4 写权重项目热度回落，缺乏技术实质披露。
+- 结论：短期（数周内）最可能维持'高热度、低验证'格局：DoorDash 与 NVIDIA 的激进性能/成本数字应继续标注为待验证信号而非定论，Agent 工程化作为趋势信号跟踪；只有当基准细节、官方榜单或独立复现出现时，相关结论强度才可上调。
 
 ## 局限性
-- NVIDIA TensorRT Edge-LLM条目仅有单条厂商博客标题，证据片段为空，6.4倍加速的基准配置、对比基线、功耗与散热条件均未知，无法独立评估。
-- Google Antigravity ACP条目仅有HN热度数据（621分/299评论），缺少issue正文与技术细节，4倍配额消耗的成因与影响范围无法确认。
-- vLLM条目仅为curated-repos的单行描述，无版本、性能或生态动态信息，不足以支撑趋势判断。
-- 微软三项研究的confidence均为medium，Lazarus与PDD Kit的实际攻击成功率、形式化覆盖率等关键量化指标未在输入中给出，洞察基于研究定位而非实测数据。
-- 各主题分属不同来源与证据深度，跨主题的'约束三角'综合属于分析性归纳，尚未经过统一框架下的交叉验证。
+- 多数主题仅依赖单一来源（Hacker News 热度或厂商博客），缺乏第三方验证与交叉信源。
+- DoorDash 的 98% 成本降低与 NVIDIA 的 6.4 倍加速均未披露基准细节、准确率定义或对比条件，结论强度有限。
+- Gemini 4 编写初始权重的项目仅有标题与热度数据，无技术实质内容，无法判断其真实性与新颖性。
+- Agent 工程化相关话题证据深度不足，部分主题仅有热度指标，难以进行矛盾检测与深度分析。
 
 ## 行动建议
-- 对NVIDIA 6.4倍加速声明，追踪MLPerf Edge Agentic基准的官方提交记录与第三方复现，核实基准配置与真实工作负载泛化能力后再纳入技术选型参考。
-- 对Lazarus后门，评估现有AI代理部署中工具/终端权限的最小化原则与触发器检测手段，将'休眠神经元可重编程'纳入模型供应链安全审计清单。
-- 对PDD Kit，在AI生成代码占比高的项目中试点'意图级审查+形式化规范'流程，优先选择边界清晰、易形式化的模块，评估意图形式化的成本与覆盖率。
-- 对TokenEconomizer，在编程智能体工作流中设计经验复用与成功率对照实验，验证经验迁移在跨代码库场景下的实际降本效果。
-- 对Antigravity ACP配额争议与vLLM动态，持续跟踪社区issue与版本更新，作为智能体工具链成本透明度与推理效率的先行指标。
+- 对 DoorDash 案例，建议追踪其官方博客后续是否发布技术细节或基准数据，并关注社区质疑与复现尝试。
+- 对 NVIDIA 边缘推理宣称，建议查阅 MLPerf 官方榜单与第三方评测，核实基线配置与功耗约束后再做性能判断。
+- 对 Agent 工程化话题，建议优先阅读原始博客与项目文档，筛选可复用的实践模式，而非仅依据社区热度。
+- 晨报读者可将今日内容作为趋势信号跟踪，对激进数字保持审慎，待独立验证后再纳入决策依据。
