@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动情报快报</title>
+<style>
+  :root {
+    --bg:#0d1117; --bg2:#161b22; --bg3:#1c2333; --border:#30363d;
+    --text:#e6edf3; --text2:#8b949e; --accent:#58a6ff; --green:#3fb950;
+    --orange:#d29922; --red:#f85149; --purple:#bc8cff; --radius:8px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  }
+  * { box-sizing:border-box;margin:0;padding:0; }
+  body { background:var(--bg);color:var(--text);line-height:1.6; }
+  .wrap { max-width:960px;margin:0 auto;padding:24px 20px 48px; }
+  header { text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px; }
+  header h1 { font-size:1.8em;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+  header .meta { color:var(--text2);font-size:.9em;margin-top:8px; }
+  header .stats { display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  header .stat-pill { background:var(--bg3);padding:4px 14px;border-radius:20px;font-size:.85em;color:var(--text2);border:1px solid var(--border); }
+  .stage-badges { display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  .stage-badge { background:var(--bg3);padding:3px 12px;border-radius:6px;font-size:.82em;border:1px solid var(--stage-color,#666);color:var(--text2); }
+  .section { margin-bottom:28px; }
+  .section-title { font-size:1.25em;font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--accent); }
+  .judgment { font-size:1.35em;font-weight:700;text-align:center;padding:20px;background:var(--bg2);border-radius:var(--radius);border-left:4px solid var(--accent); }
+  .grid-2 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px; }
+  .card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px; }
+  .card h4 { color:var(--accent);margin-bottom:10px;font-size:.95em; }
+  .card ul { padding-left:18px;color:var(--text2); }
+  .card li { margin-bottom:4px; }
+  .signal-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:border-color .2s; }
+  .signal-card:hover { border-color:var(--accent); }
+  .signal-header { display:flex;justify-content:space-between;align-items:start;margin-bottom:10px; }
+  .signal-header h3 { font-size:1em;color:var(--text); }
+  .badge { font-size:.75em;padding:2px 10px;border-radius:12px;font-weight:600; }
+  .badge--high { background:#1a3a2a;color:var(--green); }
+  .badge--medium { background:#3a3020;color:var(--orange); }
+  .badge--low { background:#3a2220;color:var(--red); }
+  .signal-body p { margin:4px 0;color:var(--text2);font-size:.9em; }
+  .signal-link { display:inline-block;margin-top:10px;font-size:.85em;color:var(--accent);text-decoration:none; }
+  .signal-link:hover { text-decoration:underline; }
+  .forecast-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0; }
+  .forecast-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px; }
+  .forecast-card h4 { font-size:.9em;margin-bottom:8px; }
+  .forecast-card--best { border-left:3px solid var(--green); }
+  .forecast-card--worst { border-left:3px solid var(--red); }
+  .forecast-card--likely { border-left:3px solid var(--accent); }
+  .forecast-card p { font-size:.88em;color:var(--text2); }
+  .risk-note { background:#3a2220;border:1px solid var(--red);border-radius:var(--radius);padding:12px 16px;margin-top:12px;color:#fdaebb;font-size:.9em; }
+  .domain-tag { display:inline-block;font-size:.72em;background:var(--bg3);color:var(--text2);padding:1px 8px;border-radius:10px;margin-left:8px; }
+  table.signals-table { width:100%;border-collapse:collapse;margin-top:10px;font-size:.88em; }
+  .signals-table th,.signals-table td { padding:8px 12px;text-align:left;border-bottom:1px solid var(--border); }
+  .signals-table th { background:var(--bg3);color:var(--text2);font-weight:600;position:sticky;top:0; }
+  .signals-table tr:hover td { background:var(--bg2); }
+  footer { text-align:center;padding:24px 0;border-top:1px solid var(--border);margin-top:40px;color:var(--text2);font-size:.82em; }
+  @media(max-width:640px) { header h1 { font-size:1.4em; } .grid-2 { grid-template-columns:1fr; } .forecast-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>自动情报快报</h1>
+    <div class="meta">生成时间：2026-12-06T04:16:48.399260+00:00</div>
+    <div class="stats">
+      <span class="stat-pill">📡 86 条原始信息</span>
+      <span class="stat-pill">🎯 81 个主题</span>
+      <span class="stat-pill">📊 3 个重点分析</span>
+    </div>
+    <div class="stage-badges"><span class="stage-badge" style="--stage-color:#10b981">analysis: ok</span><span class="stage-badge" style="--stage-color:#10b981">summary: ok</span><span class="stage-badge" style="--stage-color:#10b981">forecast: ok</span></div>
+  </header>
+
+  <section id="judgment" class="section">
+    <div class="judgment">今日 AI/LLM 智能体领域信号集中在边缘推理性能宣称、编码代理新品与基准工具发布，但多数主题证据薄弱，仅能确认关注度而非可验证能力。</div>
+  </section>
+
+  <section id="executive-summary" class="section">
+    <h2 class="section-title">执行摘要</h2>
+    <ul><li>NVIDIA 宣称 TensorRT Edge-LLM 在 Jetson AGX Thor 上完成 MLPerf Edge Agentic Benchmark 并提速 6.4 倍，属厂商单方面发布，基线、测试条件与第三方复现均未披露。</li><li>Mistral 推出面向大型代码库的编码代理 Vibe，Hacker News 热度高（351 分/123 评论），但无功能、定价或实测细节，差异化能力待验证。</li><li>Show HN 项目 D20 Bench 试图为 LLM 作为 5E 游戏主持人建立代码评分基准，但仅有一条元数据，评分方法、数据集与结果均未公开，可信度不足。</li><li>vLLM 作为高吞吐、内存高效的 LLM 推理与服务引擎持续获得关注，属基础设施层稳定信号。</li><li>两篇讨论性内容（agent memory 的“苦涩教训”、Claude 智能体暗网购毒实验）提供话题热度，但证据深度不足以支撑结论。</li></ul>
+  </section>
+
+  <section id="key-insights" class="section">
+    <h2 class="section-title">关键洞察</h2>
+    <ul><li>今日多数主题呈现“高声量、低证据”特征：厂商发布与社区热帖给出强结论或高热度，但可验证的技术细节普遍缺失，晨报应统一标注证据等级，避免将营销数字当作事实。</li><li>边缘 agentic LLM 与编码代理是当前竞争焦点：NVIDIA 从硬件+推理栈卡位，Mistral 从模型向应用延伸，两者均选择“智能体”作为落地场景，反映行业正从模型能力转向场景化部署。</li><li>基准与评估工具（D20 Bench、MLPerf Edge Agentic）的涌现说明社区试图为智能体能力建立可比较标尺，但方法透明度决定其长期价值——不公开评分规则的基准难以获得公信力。</li></ul>
+  </section>
+
+  <section id="mainlines" class="section">
+    <h2 class="section-title">重点主线</h2>
+    <ul style="padding-left:20px;"><li><strong>NVIDIA 边缘 agentic LLM 性能宣称：6.4x 提速</strong> 若属实，将显著降低边缘端智能体部署的算力门槛；但当前仅为厂商博客标题，缺少对比基线、精度条件与第三方验证，晨报宜标注为“厂商宣称”，避免直接作为选型依据。</li>
+<li><strong>Mistral Vibe 切入编码代理赛道</strong> Mistral 作为模型厂商向应用层延伸，选择“大型代码库”这一高难度场景，若产品兑现承诺可能改变编码代理竞争格局；但当前仅有热度指标，需等待功能细节与第三方实测。</li>
+<li><strong>D20 Bench：LLM 游戏主持人的代码评分基准</strong> 为 LLM 开放叙事能力提供可量化评估思路，但项目处于极早期，评分规则与验证证据缺失，暂无法用于性能比较或选型。</li></ul>
+  </section>
+
+  <section id="memory" class="section">
+    <h2 class="section-title">跨日主线记忆</h2>
+    <ul style="padding-left:20px;"><li><strong>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 240 天 · 1 source(s) | official | 3 related support</li><li><strong>Q3&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 240 天 · 1 source(s) | official | 2 related support</li><li><strong>Q2&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 240 天 · 1 source(s) | official | 2 related support</li><li><strong>Kimi 开放平台：新功能发布记录</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 240 天 · 1 source(s) | official</li><li><strong>Kimi K2 Turbo API 价格调整通知</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 240 天 · 1 source(s) | official | 3 related support</li></ul>
+  </section>
+
+  <section id="topics" class="section">
+    <h2 class="section-title">重点主题分析</h2>
+    <div class="signal-card">
+                <div class="signal-header">
+                  <h3>Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters</h3>
+                  <span class="badge badge--low">low</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>项目主张的&#x27;代码评分基准&#x27;可信度 vs 当前可验证证据严重不足（仅评分与评论数，无方法、数据集或结果）</p>
+                  <p><strong>核心洞察：</strong>这是一个早期曝光、证据极薄的基准工具发布，其价值取决于评分方法是否公开可复现，目前不足以支撑任何性能结论</p>
+                  <p><strong>生命周期：</strong>new</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | community | 1 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://huggingface.co/blog/voice-code-bench" target="_blank" rel="noopener">Voice Code Bench joins the Open ASR Leaderboard</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://d20bench.com" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor</h3>
+                  <span class="badge badge--low">low</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>厂商单方面性能宣称与可验证证据不足之间的矛盾——标题给出 6.4x 强结论，但证据片段为空，无法确认基线、测试条件与可复现性</p>
+                  <p><strong>核心洞察：</strong>这是 NVIDIA 面向边缘 agentic LLM 场景的生态卡位动作，6.4x 数字的传播价值大于其当前可验证性，晨报宜标注为厂商宣称并提示需关注基线口径与第三方复现</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official | 3 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://developer.nvidia.com/blog/frontier-reasoning-reaches-the-edge-how-to-deploy-and-optimize-models-on-nvidia-jetson/" target="_blank" rel="noopener">Frontier Reasoning Reaches the Edge: How to Deploy and Optimize Models on NVIDIA Jetson</a></li><li>official | <a href="https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/" target="_blank" rel="noopener">Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA</a></li><li>official | <a href="https://developer.nvidia.com/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/" target="_blank" rel="noopener">Deploy Agentic-Ready AI at the Edge with Memory Efficiency in NVIDIA JetPack 7.2</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>Mistral Vibe: The coding agent for chonky codebases</h3>
+                  <span class="badge badge--low">low</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>产品的高调定位（面向大型代码库的编码代理）与证据中完全缺乏技术验证和实测信息之间的矛盾——即营销声量与实际可验证能力之间的落差</p>
+                  <p><strong>核心洞察：</strong>Mistral Vibe 凭借品牌与社区热度进入编码代理竞争，但当前证据仅能证明其获得关注，无法证明其在&#x27;大型代码库&#x27;这一最难场景下的实际能力，需等待功能细节与第三方实测才能判断其是否具备差异化竞争力</p>
+                  <p><strong>生命周期：</strong>new</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | community</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>暂无</li></ul>
+                </div>
+                <a class="signal-link" href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+  </section>
+
+  <section id="forecast" class="section">
+        <h2 class="section-title">📈 短期推演</h2>
+        <div class="forecast-grid">
+          <div class="forecast-card forecast-card--best"><h4>乐观情景</h4><p>NVIDIA 的 6.4x 边缘提速获得 MLPerf 官方结果与第三方复现支持，Mistral Vibe 公开功能细节并在大型代码库场景获得独立实测认可，D20 Bench 开源评分规则与数据集，使边缘智能体部署门槛下降、编码代理竞争推动产品成熟、智能体评估标准开始形成。</p></div>
+          <div class="forecast-card forecast-card--worst"><h4>悲观情景</h4><p>NVIDIA 的 6.4x 被证实为特定基线下的营销口径且无法复现，Mistral Vibe 热度消退后暴露大型代码库场景的上下文与准确率短板，D20 Bench 因方法不透明而无人采用，今日信号整体沦为高声量低证据的噪声，行业对智能体能力评估仍无共识。</p></div>
+          <div class="forecast-card forecast-card--likely"><h4>最可能情景</h4><p>短期内多数主题维持&#x27;高声量、低证据&#x27;状态：NVIDIA 数字被广泛转载但基线口径待澄清，Mistral Vibe 热度转化为早期试用但缺乏第三方实测结论，D20 Bench 停留在极早期曝光，vLLM 作为基础设施稳定演进，agent memory 与智能体安全话题继续作为趋势观察项。</p></div>
+        </div>
+        <p><strong>关键变量：</strong></p>
+        <ul><li>MLPerf 官方是否发布并确认 NVIDIA 边缘 agentic 基准结果及基线口径</li><li>Mistral Vibe 是否公开功能文档、定价与第三方实测数据</li><li>D20 Bench 是否开源评分规则、数据集与可复现结果</li><li>vLLM 版本迭代与社区基准表现</li><li>边缘端 agentic LLM 部署中功耗、散热、内存带宽等实际约束的暴露程度</li></ul>
+        <p><strong>结论：</strong>今日信号仅能确认关注度与厂商卡位动作，不足以支撑任何性能或竞争力结论；短期应统一标注证据等级，将 NVIDIA 6.4x 视为厂商宣称、Mistral Vibe 视为待验证新品、D20 Bench 视为早期基准尝试，待第三方复现或方法公开后再纳入选型与判断依据。</p>
+      </section>
+
+  <section id="limitations" class="section">
+    <h2 class="section-title">局限性</h2>
+    <ul><li>NVIDIA 6.4x 提速缺少对比基线、测试配置、精度条件与第三方复现，无法判断其实际意义。</li><li>Mistral Vibe 仅有热度指标，无产品功能、定价、可用性或实测效果信息，无法评估其竞争力。</li><li>D20 Bench 仅有一条聚合元数据，评分方法、数据集与结果均未公开，可信度低。</li><li>agent memory 与 Claude Coke 两篇讨论仅有社区热度数据，无实质内容证据，结论仅供参考。</li><li>vLLM 仅有仓库描述，无版本更新或性能对比信息。</li></ul>
+  </section>
+
+  <p class="risk-note">⚠️ NVIDIA 6.4x 提速缺少对比基线、测试配置、精度条件与第三方复现，无法判断其实际意义。</p>
+
+  <section id="actions" class="section">
+    <h2 class="section-title">行动建议</h2>
+    <ul><li>对 NVIDIA 6.4x 宣称，追踪 MLPerf 官方结果发布与第三方复现，确认基线口径后再纳入选型参考。</li><li>对 Mistral Vibe，等待官方文档、定价与第三方实测，重点验证其在大型代码库场景下的上下文管理与准确率。</li><li>对 D20 Bench，关注其是否公开评分规则与数据集，若开源可尝试复现以评估 LLM 游戏主持人能力。</li><li>将 vLLM 纳入推理基础设施候选清单，关注其版本迭代与社区基准表现。</li><li>对 agent memory 与智能体安全话题，标记为趋势观察项，待出现可验证研究或产品实践后再深入。</li></ul>
+  </section>
+
+  <section id="all-signals" class="section">
+    <h2 class="section-title">全部信号</h2>
+    <table class="signals-table"><thead><tr><th>信号</th><th>评分</th><th>证据数</th><th>来源</th></tr></thead><tbody><tr><td>Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters<span class="domain-tag">ai-llm-agent</span></td><td>3.3</td><td>1</td><td><a href="https://d20bench.com" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor<span class="domain-tag">ai-llm-agent</span></td><td>2.6</td><td>1</td><td><a href="https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>vllm-project/vllm<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Mistral Vibe: The coding agent for chonky codebases<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://mistral.ai/products/vibe/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>The bitter lesson for agent memory<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Claude Coke: Would Al agents buy cocaine from the dark web?<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://ghollbeck.github.io/claude-coke-blog/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Plato&#x27;s Key-a rotation and a global scale let an LLM use other&#x27;s representations<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Formally verifying agent-written full-stack web apps with PDD Kit<span class="domain-tag">ai-x-electronics</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery<span class="domain-tag">ai-llm-agent</span></td><td>2.1</td><td>2</td><td><a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://platform.moonshot.cn/blog/posts/k2-think" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Post-Train NVIDIA Cosmos 3 Edge for On-Device Robot Control<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>NVIDIA JetPack 7.2.1 Adds Agentic Video Skills and T3000 Emulation<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/nvidia-jetpack-7-2-1-adds-agentic-video-skills-and-t3000-emulation/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Deploy Agentic-Ready AI at the Edge with Memory Efficiency in NVIDIA JetPack 7.2<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/deploy-agentic-ready-ai-at-the-edge-with-memory-efficiency-in-nvidia-jetpack-7-2/" target="_blank" rel="noopener">链接 →</a></td></tr></tbody></table>
+  </section>
+
+  <footer>
+    <p>VS_AI 情报采集系统自动生成 · 数据来源：RSS / GitHub / 官方网站</p>
+  </footer>
+</div>
+</body>
+</html>
