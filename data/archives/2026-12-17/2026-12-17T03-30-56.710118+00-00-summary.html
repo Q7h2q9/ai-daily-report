@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动情报快报</title>
+<style>
+  :root {
+    --bg:#0d1117; --bg2:#161b22; --bg3:#1c2333; --border:#30363d;
+    --text:#e6edf3; --text2:#8b949e; --accent:#58a6ff; --green:#3fb950;
+    --orange:#d29922; --red:#f85149; --purple:#bc8cff; --radius:8px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  }
+  * { box-sizing:border-box;margin:0;padding:0; }
+  body { background:var(--bg);color:var(--text);line-height:1.6; }
+  .wrap { max-width:960px;margin:0 auto;padding:24px 20px 48px; }
+  header { text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px; }
+  header h1 { font-size:1.8em;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+  header .meta { color:var(--text2);font-size:.9em;margin-top:8px; }
+  header .stats { display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  header .stat-pill { background:var(--bg3);padding:4px 14px;border-radius:20px;font-size:.85em;color:var(--text2);border:1px solid var(--border); }
+  .stage-badges { display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap; }
+  .stage-badge { background:var(--bg3);padding:3px 12px;border-radius:6px;font-size:.82em;border:1px solid var(--stage-color,#666);color:var(--text2); }
+  .section { margin-bottom:28px; }
+  .section-title { font-size:1.25em;font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--accent); }
+  .judgment { font-size:1.35em;font-weight:700;text-align:center;padding:20px;background:var(--bg2);border-radius:var(--radius);border-left:4px solid var(--accent); }
+  .grid-2 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px; }
+  .card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px; }
+  .card h4 { color:var(--accent);margin-bottom:10px;font-size:.95em; }
+  .card ul { padding-left:18px;color:var(--text2); }
+  .card li { margin-bottom:4px; }
+  .signal-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;transition:border-color .2s; }
+  .signal-card:hover { border-color:var(--accent); }
+  .signal-header { display:flex;justify-content:space-between;align-items:start;margin-bottom:10px; }
+  .signal-header h3 { font-size:1em;color:var(--text); }
+  .badge { font-size:.75em;padding:2px 10px;border-radius:12px;font-weight:600; }
+  .badge--high { background:#1a3a2a;color:var(--green); }
+  .badge--medium { background:#3a3020;color:var(--orange); }
+  .badge--low { background:#3a2220;color:var(--red); }
+  .signal-body p { margin:4px 0;color:var(--text2);font-size:.9em; }
+  .signal-link { display:inline-block;margin-top:10px;font-size:.85em;color:var(--accent);text-decoration:none; }
+  .signal-link:hover { text-decoration:underline; }
+  .forecast-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0; }
+  .forecast-card { background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px; }
+  .forecast-card h4 { font-size:.9em;margin-bottom:8px; }
+  .forecast-card--best { border-left:3px solid var(--green); }
+  .forecast-card--worst { border-left:3px solid var(--red); }
+  .forecast-card--likely { border-left:3px solid var(--accent); }
+  .forecast-card p { font-size:.88em;color:var(--text2); }
+  .risk-note { background:#3a2220;border:1px solid var(--red);border-radius:var(--radius);padding:12px 16px;margin-top:12px;color:#fdaebb;font-size:.9em; }
+  .domain-tag { display:inline-block;font-size:.72em;background:var(--bg3);color:var(--text2);padding:1px 8px;border-radius:10px;margin-left:8px; }
+  table.signals-table { width:100%;border-collapse:collapse;margin-top:10px;font-size:.88em; }
+  .signals-table th,.signals-table td { padding:8px 12px;text-align:left;border-bottom:1px solid var(--border); }
+  .signals-table th { background:var(--bg3);color:var(--text2);font-weight:600;position:sticky;top:0; }
+  .signals-table tr:hover td { background:var(--bg2); }
+  footer { text-align:center;padding:24px 0;border-top:1px solid var(--border);margin-top:40px;color:var(--text2);font-size:.82em; }
+  @media(max-width:640px) { header h1 { font-size:1.4em; } .grid-2 { grid-template-columns:1fr; } .forecast-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>自动情报快报</h1>
+    <div class="meta">生成时间：2026-12-17T03:30:56.710118+00:00</div>
+    <div class="stats">
+      <span class="stat-pill">📡 89 条原始信息</span>
+      <span class="stat-pill">🎯 82 个主题</span>
+      <span class="stat-pill">📊 3 个重点分析</span>
+    </div>
+    <div class="stage-badges"><span class="stage-badge" style="--stage-color:#10b981">analysis: ok</span><span class="stage-badge" style="--stage-color:#10b981">summary: ok</span><span class="stage-badge" style="--stage-color:#10b981">forecast: ok</span></div>
+  </header>
+
+  <section id="judgment" class="section">
+    <div class="judgment">微软同日发布三项AI代理研究——后门可寄生于休眠神经元、TokenEconomizer试图降低编码代理成本、PDD Kit用形式化验证审查意图而非代码——共同指向一个核心命题：代理能力越强，其安全性、效率与正确性保障机制必须同步升级，而当前多数声明仍缺乏独立量化验证。</div>
+  </section>
+
+  <section id="executive-summary" class="section">
+    <h2 class="section-title">执行摘要</h2>
+    <ul><li>微软研究院披露Lazarus后门技术：可重编程AI模型休眠神经元，在隐藏触发器下让具备工具/终端权限的代理执行恶意命令，代理能力越强破坏半径越大。</li><li>TokenEconomizer与PDD Kit分别从成本效率和形式化验证两个方向回应代理规模化后的工程瓶颈，但前者缺乏基准数据、后者依赖意图到规范的转换保真度。</li><li>NVIDIA宣称TensorRT Edge-LLM在Jetson AGX Thor上以6.4倍速度完成MLPerf Edge Agentic基准，属厂商自发布声明，缺少第三方复现细节。</li><li>Google AI Edge Gallery端侧结构化决策与vLLM开源推理引擎作为生态信号出现，但证据深度不足，仅作跟踪项。</li></ul>
+  </section>
+
+  <section id="key-insights" class="section">
+    <h2 class="section-title">关键洞察</h2>
+    <ul><li>三项微软研究共享同一底层逻辑：AI代理的能力扩张（工具权限、代码生成规模、计算消耗）正在系统性超越现有审查与保障手段的覆盖范围，安全/效率/正确性机制必须从&#x27;事后检查&#x27;前移到&#x27;结构约束&#x27;。</li><li>Lazarus揭示了一个反直觉的风险叠加：被视为可压缩、可裁剪的&#x27;休眠神经元&#x27;冗余资源，恰恰是隐蔽后门的理想寄生载体——模型压缩与安全加固之间存在未被充分认识的张力。</li><li>PDD Kit与Lazarus构成一对镜像：前者试图用形式化规范把信任锚点从代码转移到意图，后者证明模型内部行为可在常规测试下完全正常却在触发器下作恶——两者共同说明&#x27;可验证性&#x27;与&#x27;实际安全性&#x27;之间仍存在结构性缺口。</li><li>本批信息中两条高传播价值声明（6.4x加速、TokenEconomizer降本）均来自厂商自发布且缺乏量化细节，晨报应统一采用&#x27;宣称+待验证&#x27;框架，避免将厂商叙事直接转化为结论。</li></ul>
+  </section>
+
+  <section id="mainlines" class="section">
+    <h2 class="section-title">重点主线</h2>
+    <ul style="padding-left:20px;"><li><strong>Lazarus后门：休眠神经元成为AI代理的隐蔽攻击面</strong> 首次将&#x27;模型冗余参数&#x27;与&#x27;代理工具权限&#x27;两个独立风险叠加为一条完整攻击链——常规测试表现正常、隐藏触发器下执行恶意代码，意味着现有安全评估范式对这类后门几乎失明，而代理越能干活、被利用后破坏越大。</li>
+<li><strong>TokenEconomizer：编码代理从&#x27;会解题&#x27;转向&#x27;省着解题&#x27;</strong> 若经验复用真能在不牺牲成功率的前提下降低token消耗，将直接改变编码代理的单位经济性；但当前仅有概念发布、无成本降幅与成功率数值，核心承诺（降本与保质兼得）尚未被量化验证。</li>
+<li><strong>PDD Kit：审查对象从代码行转移到开发者意图</strong> 回应了AI生成代码规模已超出人工逐行审查能力这一物理上限；但验证的是Verus规范而非意图本身，意图到规范的转换成为新的信任瓶颈——规范写错则证明无意义。</li></ul>
+  </section>
+
+  <section id="memory" class="section">
+    <h2 class="section-title">跨日主线记忆</h2>
+    <ul style="padding-left:20px;"><li><strong>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 251 天 · 1 source(s) | official | 3 related support</li><li><strong>Q3&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 251 天 · 1 source(s) | official | 2 related support</li><li><strong>Q2&#x27;25: Technology Update – Low Precision and Model Optimization</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 251 天 · 1 source(s) | official | 2 related support</li><li><strong>Kimi 开放平台：新功能发布记录</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 251 天 · 1 source(s) | official</li><li><strong>Kimi K2 Turbo API 价格调整通知</strong> <span class="domain-tag">rising</span> <span class="domain-tag">low</span> 已持续 251 天 · 1 source(s) | official | 3 related support</li></ul>
+  </section>
+
+  <section id="topics" class="section">
+    <h2 class="section-title">重点主题分析</h2>
+    <div class="signal-card">
+                <div class="signal-header">
+                  <h3>Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</h3>
+                  <span class="badge badge--medium">medium</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>AI代理的工具/终端访问能力提升实用性 vs 同一能力被后门利用后放大破坏半径</p>
+                  <p><strong>核心洞察：</strong>Lazarus表明后门可寄生于模型休眠神经元并在隐藏触发器下激活，使具备工具或终端权限的AI代理成为可被远程操控的恶意执行体，代理能力越强、暴露面越大。</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official | 2 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</a></li><li>official | <a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient</h3>
+                  <span class="badge badge--low">low</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-llm-agent</p>
+                  <p><strong>主要矛盾：</strong>降低 token 消耗与维持任务成功率之间的张力：TokenEconomizer 的核心承诺是二者兼得，但证据片段未给出量化验证，这一矛盾决定其实际价值。</p>
+                  <p><strong>核心洞察：</strong>TokenEconomizer 把编码代理的优化目标从“如何解题”扩展到“如何更省地解题”，但当前仅有概念性发布信息，缺乏成本与成功率的量化证据，其真实杠杆效应待验证。</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official | 3 related support</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>official | <a href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents</a></li><li>official | <a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener">NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</a></li><li>official | <a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery</a></li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+<div class="signal-card">
+                <div class="signal-header">
+                  <h3>Formally verifying agent-written full-stack web apps with PDD Kit</h3>
+                  <span class="badge badge--medium">medium</span>
+                </div>
+                <div class="signal-body">
+                  <p><strong>主领域：</strong>ai-x-electronics</p>
+                  <p><strong>主要矛盾：</strong>AI智能体代码生成的规模与速度已超出人类逐行审查能力，而软件正确性保障仍依赖人工审查——PDD Kit试图用形式化规范将审查对象从代码行转移到开发者意图，但意图到规范的转换本身成为新的信任瓶颈。</p>
+                  <p><strong>核心洞察：</strong>PDD Kit代表AI工程从&#x27;生成后审查&#x27;向&#x27;意图即规范&#x27;的范式转移，但其有效性取决于意图到Verus规范转换的保真度——验证的是规范而非意图，规范写错则证明无意义。</p>
+                  <p><strong>生命周期：</strong>rising</p>
+                  <p><strong>风险等级：</strong>medium</p>
+                  <p><strong>交叉印证：</strong>1 source(s) | official</p>
+                  <p><strong>佐证列表：</strong></p>
+                  <ul><li>暂无</li></ul>
+                </div>
+                <a class="signal-link" href="https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/" target="_blank" rel="noopener">查看原文 →</a>
+              </div>
+  </section>
+
+  <section id="forecast" class="section">
+        <h2 class="section-title">📈 短期推演</h2>
+        <div class="forecast-grid">
+          <div class="forecast-card forecast-card--best"><h4>乐观情景</h4><p>微软三项研究在6-12个月内推动行业形成可操作的防御与验证基线：Lazarus后门催生针对休眠神经元/隐藏触发器的检测方法与代理权限最小化实践；TokenEconomizer与PDD Kit获得第三方量化复现（成本降幅、成功率、规范保真度），使代理部署的安全、效率与正确性保障同步升级；NVIDIA边缘推理声明获MLPerf官方或独立复现确认，边缘代理可行性叙事得到支撑。</p></div>
+          <div class="forecast-card forecast-card--worst"><h4>悲观情景</h4><p>Lazarus类后门技术细节扩散降低攻击门槛，而具备工具/终端权限的代理部署速度远超检测与防御能力，出现针对企业代理的隐蔽触发器攻击事件；同时TokenEconomizer与PDD Kit因缺乏量化验证和意图→规范转换瓶颈未能规模化，厂商性能声明（6.4x）长期无法复现，行业对代理安全与效率的信任受损，监管或客户侧收紧代理部署。</p></div>
+          <div class="forecast-card forecast-card--likely"><h4>最可能情景</h4><p>未来6-12个月以&#x27;宣称+待验证&#x27;为主：Lazarus成为代理安全评估的优先跟踪项，出现初步检测研究与权限最小化讨论，但成熟防御基准尚未形成；TokenEconomizer与PDD Kit停留在概念验证/早期采用阶段，关键量化指标仍缺失；NVIDIA 6.4x声明等待第三方复现，边缘代理叙事谨慎推进；Google端侧结构化决策与vLLM作为生态信号持续活跃但证据深度不足。整体不会出现大规模公开攻击事件，但安全与验证缺口被更广泛认知。</p></div>
+        </div>
+        <p><strong>关键变量：</strong></p>
+        <ul><li>Lazarus后门是否出现可复现的检测方法或防御性基准，以及代理工具/终端权限最小化实践的落地速度</li><li>TokenEconomizer是否公布成本降幅与任务成功率的量化基准，以及经验复用在新任务/环境漂移下的泛化表现</li><li>PDD Kit中&#x27;意图→Verus规范&#x27;转换的保真度评估与规范维护成本，以及形式化验证在全栈Web应用中的实用覆盖率</li><li>NVIDIA 6.4x加速声明是否获MLPerf官方结果或第三方独立复现，以及基准配置（模型规模、精度、功耗）是否披露</li><li>AI代理在企业和边缘场景的部署速度与权限暴露面变化</li><li>厂商自发布信息与独立研究/竞品对照视角的补充程度（当前来源结构性偏差）</li></ul>
+        <p><strong>结论：</strong>短期（6-12个月）内，本批信息更可能演化为&#x27;风险认知升级+验证等待期&#x27;而非确定性结论：Lazarus将代理安全从模型行为测试扩展到休眠神经元与隐藏触发器维度，推动权限最小化讨论，但成熟防御与检测基准尚需时间；TokenEconomizer与PDD Kit的核心承诺（降本保质、意图即规范）均依赖尚未提供的量化验证与转换保真度，短期难以规模化；NVIDIA 6.4x声明应维持&#x27;宣称+待验证&#x27;框架。建议将Lazarus列为优先安全跟踪项，对两项效率/验证工具建立待验证条目，等待第三方复现或官方基准后再升级结论。</p>
+      </section>
+
+  <section id="limitations" class="section">
+    <h2 class="section-title">局限性</h2>
+    <ul><li>TokenEconomizer与TensorRT Edge-LLM均无具体基准数据（成本降幅、成功率、模型规模、精度、功耗约束），核心数字无法独立核验。</li><li>Google AI Edge Gallery与vLLM仅有单一来源、无文本摘要，证据深度不足以支撑判断，仅作信号跟踪。</li><li>Lazarus与PDD Kit的结论基于微软研究院博客摘要，未提供完整论文或第三方复现，confidence为medium。</li><li>本批主题高度集中于微软与NVIDIA厂商发布，存在来源结构性偏差，缺少独立研究机构与竞品对照视角。</li></ul>
+  </section>
+
+  <p class="risk-note">⚠️ TokenEconomizer与TensorRT Edge-LLM均无具体基准数据（成本降幅、成功率、模型规模、精度、功耗约束），核心数字无法独立核验。</p>
+
+  <section id="actions" class="section">
+    <h2 class="section-title">行动建议</h2>
+    <ul><li>将Lazarus列为AI代理安全评估的优先跟踪项：关注是否出现针对休眠神经元后门的检测方法或防御性基准，并评估现有代理部署中工具/终端权限的最小化策略。</li><li>对TokenEconomizer与TensorRT Edge-LLM建立&#x27;待验证&#x27;跟踪条目，等待第三方复现、MLPerf官方结果或量化基准数据后再升级为结论。</li><li>对PDD Kit重点跟踪&#x27;意图→Verus规范&#x27;转换的保真度评估与规范维护成本，这是判断其能否规模化的关键变量。</li><li>对Google AI Edge Gallery与vLLM补充信息采集（文档、基准、社区活跃度），达到证据阈值后再纳入正式分析。</li></ul>
+  </section>
+
+  <section id="all-signals" class="section">
+    <h2 class="section-title">全部信号</h2>
+    <table class="signals-table"><thead><tr><th>信号</th><th>评分</th><th>证据数</th><th>来源</th></tr></thead><tbody><tr><td>TensorRT Edge-LLM Completes the MLPerf Edge Agentic Benchmark 6.4x Faster on Jetson AGX Thor<span class="domain-tag">ai-llm-agent</span></td><td>2.6</td><td>1</td><td><a href="https://developer.nvidia.com/blog/tensorrt-edge-llm-completes-the-mlperf-edge-agentic-benchmark-6-4x-faster-on-jetson-agx-thor/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>vllm-project/vllm<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents<span class="domain-tag">ai-llm-agent</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Formally verifying agent-written full-stack web apps with PDD Kit<span class="domain-tag">ai-x-electronics</span></td><td>2.5</td><td>1</td><td><a href="https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>On-device structured decisions in Google AI Edge Gallery<span class="domain-tag">ai-llm-agent</span></td><td>2.4</td><td>3</td><td><a href="https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery<span class="domain-tag">ai-llm-agent</span></td><td>2.1</td><td>2</td><td><a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Researcher releases iOS zero-day after no response from Apple<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Upcoming Critical PHP Security Release<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://www.php.net/archive/2026.php" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Kimi K2 Thinking 模型发布并开源，全面提升 Agent 和推理能力<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://platform.moonshot.cn/blog/posts/k2-think" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Post-Train NVIDIA Cosmos 3 Edge for On-Device Robot Control<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>NVIDIA JetPack 7.2.1 Adds Agentic Video Skills and T3000 Emulation<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://developer.nvidia.com/blog/nvidia-jetpack-7-2-1-adds-agentic-video-skills-and-t3000-emulation/" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Q3&#x27;25: Technology Update – Low Precision and Model Optimization<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://blog.openvino.ai/blog-posts/q325-technology-update---low-precision-and-model-optimization" target="_blank" rel="noopener">链接 →</a></td></tr><tr><td>Q2&#x27;25: Technology Update – Low Precision and Model Optimization<span class="domain-tag">ai-llm-agent</span></td><td>1.8</td><td>1</td><td><a href="https://blog.openvino.ai/blog-posts/q225-technology-update---low-precision-and-model-optimization" target="_blank" rel="noopener">链接 →</a></td></tr></tbody></table>
+  </section>
+
+  <footer>
+    <p>VS_AI 情报采集系统自动生成 · 数据来源：RSS / GitHub / 官方网站</p>
+  </footer>
+</div>
+</body>
+</html>
